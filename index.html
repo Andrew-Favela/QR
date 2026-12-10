@@ -40,7 +40,7 @@
         const entry = enlaces[id];
         const destino = typeof entry === 'string' ? entry : (entry && entry.url ? entry.url : '');
 
-        if (destino && destino.trim() !== '') {
+        if (destino && /^https?:\/\//i.test(destino.trim())) {
           window.location.replace(destino.trim());
           return;
         }

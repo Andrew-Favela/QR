@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Llega Admin">
@@ -406,11 +407,12 @@
         <input type="url" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
       </div>
       <div class="field">
-        <label for="cfgPin">PIN de acceso</label>
-        <input type="password" id="cfgPin" inputmode="numeric" placeholder="Tu PIN secreto">
+        <label for="cfgPin">Contraseña / PIN de acceso</label>
+        <input type="password" id="cfgPin" autocomplete="current-password" placeholder="Tu contraseña secreta">
       </div>
       <div class="alert error" id="cfgError"></div>
       <button class="btn-primary" id="btnSaveConfig" type="button">Guardar y Conectar</button>
+      <button class="btn-outline" id="btnLogout" type="button" style="width:100%;margin-top:8px;">Cerrar sesión en este dispositivo</button>
     </section>
 
     <!-- App principal -->
@@ -481,8 +483,8 @@
   <div class="toast" id="toast">Copiado al portapapeles</div>
 
   <script>
-    // Si quieres, puedes pegar aquí tu URL de Apps Script después de desplegarlo
-    // para no tener que escribirla si cambias de celular:
+    // Por seguridad, NO guardes la URL del Apps Script ni la contraseña en este archivo público.
+    // Se guardan únicamente en tu celular (localStorage).
     const DEFAULT_API_URL = '';
 
     const STORAGE_API = 'llega_api_url';
@@ -699,6 +701,16 @@
       }
     };
 
+    $('btnLogout').onclick = () => {
+      localStorage.removeItem(STORAGE_API);
+      localStorage.removeItem(STORAGE_PIN);
+      $('cfgApiUrl').value = '';
+      $('cfgPin').value = '';
+      currentLinks = {};
+      $('resultCard').classList.remove('show');
+      showToast('Sesión cerrada');
+    };
+
     $('btnPaste').onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -762,7 +774,7 @@
 
         $('resultTitle').textContent = `✅ QR #${data.id} activado${data.name ? ' — ' + data.name : ''}`;
         $('resultReviewUrl').textContent = data.url;
-        $('btnTestReview').href = data.url;
+        $('btnTestReview').href = /^https?:\/\//i.test(data.url) ? data.url : '#';
         $('resultCard').classList.add('show');
 
         renderQuickPills();

@@ -2,7 +2,7 @@
  * Backend gratuito en Google Apps Script para llega.online/admin.html
  *
  * CONFIGURACIÓN EN PROPIEDADES DEL SCRIPT (Configuración del proyecto -> Propiedades de secuencia de comandos):
- *   - ADMIN_PIN             : Tu PIN secreto para entrar desde el celular (ej. 4829)
+ *   - ADMIN_PIN             : Contraseña fuerte (mínimo 10 caracteres, letras + números) para entrar desde el celular
  *   - GITHUB_TOKEN          : Fine-grained Personal Access Token de GitHub con permiso "Contents: Read and write" solo para el repo QR
  *   - GITHUB_OWNER          : Andrew-Favela
  *   - GITHUB_REPO           : QR
@@ -10,19 +10,40 @@
  *   - GOOGLE_PLACES_API_KEY : (Opcional) Solo si algún día quieres respaldo oficial de Google Places API
  */
 
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 900; // 15 minutos de bloqueo tras 5 intentos fallidos
+
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    if (raw.length > 10000) {
+      return jsonResponse({ ok: false, error: 'Solicitud demasiado grande.' });
+    }
     const body = JSON.parse(raw);
     const props = PropertiesService.getScriptProperties();
+
+    // Protección contra fuerza bruta
+    const cache = CacheService.getScriptCache();
+    const lockedUntil = cache.get('auth_locked');
+    if (lockedUntil) {
+      return jsonResponse({ ok: false, error: 'Demasiados intentos fallidos. Espera 15 minutos e intenta de nuevo.' });
+    }
 
     const expectedPin = (props.getProperty('ADMIN_PIN') || '').trim();
     if (!expectedPin) {
       return jsonResponse({ ok: false, error: 'Falta configurar ADMIN_PIN en las Propiedades del Script.' });
     }
-    if (String(body.pin || '').trim() !== expectedPin) {
-      return jsonResponse({ ok: false, error: 'PIN incorrecto.' });
+
+    const providedPin = String(body.pin || '').trim();
+    if (!timingSafeEqual(providedPin, expectedPin)) {
+      const fails = Number(cache.get('auth_fails') || '0') + 1;
+      cache.put('auth_fails', String(fails), LOCKOUT_SECONDS);
+      if (fails >= MAX_FAILED_ATTEMPTS) {
+        cache.put('auth_locked', '1', LOCKOUT_SECONDS);
+      }
+      return jsonResponse({ ok: false, error: 'Contraseña/PIN incorrecto.' });
     }
+    cache.remove('auth_fails');
 
     const action = body.action || 'list';
 
@@ -34,14 +55,14 @@ function doPost(e) {
     if (action === 'save') {
       const qrId = String(body.id || '').trim();
       const inputUrl = String(body.inputUrl || '').trim();
-      const customName = String(body.name || '').trim();
+      const customName = String(body.name || '').trim().slice(0, 120);
       const convertToReview = body.convertToReview !== false;
 
-      if (!qrId || !/^\d+$/.test(qrId)) {
+      if (!qrId || !/^\d{1,6}$/.test(qrId) || Number(qrId) < 1) {
         return jsonResponse({ ok: false, error: 'El número de QR debe ser un número entero positivo.' });
       }
-      if (!inputUrl) {
-        return jsonResponse({ ok: false, error: 'Debes pegar el link de Google Maps o la URL.' });
+      if (!inputUrl || inputUrl.length > 2048) {
+        return jsonResponse({ ok: false, error: 'Debes pegar el link de Google Maps o una URL válida.' });
       }
 
       let finalUrl = inputUrl;
@@ -53,42 +74,84 @@ function doPost(e) {
         finalUrl = resolved.reviewUrl;
         detectedName = resolved.businessName || '';
         placeId = resolved.placeId || '';
-      } else if (!/^https?:\/\//i.test(finalUrl)) {
-        finalUrl = 'https://' + finalUrl;
+      } else {
+        if (!/^https?:\/\//i.test(finalUrl)) {
+          finalUrl = 'https://' + finalUrl;
+        }
+        if (!isSafeHttpUrl(finalUrl)) {
+          return jsonResponse({ ok: false, error: 'Solo se permiten enlaces http:// o https:// válidos.' });
+        }
       }
 
-      const finalName = customName || detectedName || ('QR #' + qrId);
-      const gh = readLinksFromGitHub(props);
-      const links = gh.links || {};
+      const finalName = (customName || detectedName || ('QR #' + qrId)).slice(0, 120);
 
-      links[qrId] = {
-        url: finalUrl,
-        name: finalName,
-        placeId: placeId || undefined,
-        updatedAt: Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd HH:mm')
-      };
+      // Bloqueo de concurrencia para evitar sobreescrituras simultáneas en GitHub
+      const lock = LockService.getScriptLock();
+      lock.waitLock(15000);
+      try {
+        const gh = readLinksFromGitHub(props);
+        const links = gh.links || {};
 
-      // Limpiar propiedades undefined
-      if (!links[qrId].placeId) delete links[qrId].placeId;
+        links[qrId] = {
+          url: finalUrl,
+          name: finalName,
+          placeId: placeId || undefined,
+          updatedAt: Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd HH:mm')
+        };
 
-      const commitMsg = 'Activar QR #' + qrId + (finalName ? ' - ' + finalName : '');
-      writeLinksToGitHub(props, links, gh.sha, commitMsg);
+        if (!links[qrId].placeId) delete links[qrId].placeId;
 
-      return jsonResponse({
-        ok: true,
-        id: qrId,
-        url: finalUrl,
-        qrUrl: 'https://llega.online/?id=' + qrId,
-        name: finalName,
-        placeId: placeId,
-        links: links
-      });
+        const commitMsg = 'Activar QR #' + qrId + (finalName ? ' - ' + finalName : '');
+        writeLinksToGitHub(props, links, gh.sha, commitMsg);
+
+        return jsonResponse({
+          ok: true,
+          id: qrId,
+          url: finalUrl,
+          qrUrl: 'https://llega.online/?id=' + qrId,
+          name: finalName,
+          placeId: placeId,
+          links: links
+        });
+      } finally {
+        lock.releaseLock();
+      }
     }
 
     return jsonResponse({ ok: false, error: 'Acción no soportada: ' + action });
   } catch (err) {
     return jsonResponse({ ok: false, error: err && err.message ? err.message : String(err) });
   }
+}
+
+function timingSafeEqual(a, b) {
+  const len = Math.max(a.length, b.length);
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < len; i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+function isSafeHttpUrl(url) {
+  return /^https?:\/\/[^\s<>"{}|\\^`[\]]+$/i.test(url);
+}
+
+function isAllowedGoogleMapsUrl(url) {
+  const m = url.match(/^https?:\/\/([a-z0-9.-]+)(?:\/|\?|$)/i);
+  if (!m) return false;
+  const host = m[1].toLowerCase();
+  return (
+    host === 'maps.app.goo.gl' ||
+    host === 'goo.gl' ||
+    host === 'maps.google.com' ||
+    host === 'www.google.com' ||
+    host === 'google.com' ||
+    host === 'maps.google.com.mx' ||
+    host === 'www.google.com.mx' ||
+    host === 'google.com.mx' ||
+    host === 'search.google.com'
+  );
 }
 
 function doGet() {
@@ -170,8 +233,14 @@ function followRedirects(url) {
   if (!/^https?:\/\//i.test(current)) {
     current = 'https://' + current;
   }
+  if (!isAllowedGoogleMapsUrl(current)) {
+    throw new Error('Solo se aceptan enlaces oficiales de Google Maps cuando está activada la conversión a reseña.');
+  }
 
   for (let i = 0; i < 8; i++) {
+    if (!isAllowedGoogleMapsUrl(current)) {
+      throw new Error('Redirección bloqueada: el enlace no apunta a un dominio oficial de Google Maps.');
+    }
     const res = UrlFetchApp.fetch(current, {
       followRedirects: false,
       muteHttpExceptions: true,
@@ -224,6 +293,9 @@ function extractBusinessNameFromUrl(url) {
 }
 
 function fetchPlaceIdFromHtml(url) {
+  if (!isAllowedGoogleMapsUrl(url)) {
+    throw new Error('Dominio no permitido para extracción de Google Maps.');
+  }
   const res = UrlFetchApp.fetch(url, {
     followRedirects: true,
     muteHttpExceptions: true,
