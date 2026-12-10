@@ -1,36 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-width=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Redirigiendo...</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .msg h1 { font-size: 40px; margin: 0 0 8px; }
+    .msg p { font-size: 16px; color: #666; margin: 0; }
+  </style>
   <script>
-    // === AQUÍ ES DONDE PONDRÁS LOS LINKS DE TUS CLIENTES ===
-    const enlaces = {
-      "1": "https://ejemplo.com", 
-      "2": "https://soeempresarial.com/",
-      // Puedes ir agregando más números hacia abajo conforme vendas
-    };
+    (async function () {
+      const parametros = new URLSearchParams(window.location.search);
+      const id = (parametros.get('id') || '').trim();
 
-    // === NO TOQUES NADA DE AQUÍ PARA ABAJO ===
-    const parametros = new URLSearchParams(window.location.search);
-    const id = parametros.get('id');
-
-    window.onload = function() {
-      // Si el id existe y tiene un enlace asignado
-      if (id && enlaces[id] && enlaces[id] !== "") {
-        window.location.replace(enlaces[id]);
-      } 
-      // Si el id existe pero no tiene enlace asignado
-      else if (id) {
-        document.body.innerHTML = "<h1 style='font-family:sans-serif; text-align:center; margin-top:30vh; font-size:40px; color:#333;'>QR #" + id + "</h1>";
-      } 
-      // Si escanean el link sin ningún número
-      else {
-        document.body.innerHTML = "<h2 style='font-family:sans-serif; text-align:center; margin-top:30vh; color:#333;'>Código no válido</h2>";
+      if (!id) {
+        document.addEventListener('DOMContentLoaded', function () {
+          document.body.innerHTML = '<div class="msg"><h2>Código no válido</h2></div>';
+        });
+        return;
       }
-    };
+
+      try {
+        const res = await fetch('links.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('No se pudo cargar links.json');
+        const enlaces = await res.json();
+        const entry = enlaces[id];
+        const destino = typeof entry === 'string' ? entry : (entry && entry.url ? entry.url : '');
+
+        if (destino && destino.trim() !== '') {
+          window.location.replace(destino.trim());
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+      }
+
+      const showFallback = function () {
+        document.body.innerHTML = '<div class="msg"><h1>QR #' + id.replace(/[<>&"']/g, '') + '</h1><p>Este código aún no ha sido activado.</p></div>';
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showFallback);
+      } else {
+        showFallback();
+      }
+    })();
   </script>
 </head>
-<body style="margin:0; background-color:#f5f5f5;"></body>
+<body></body>
 </html>

@@ -1,0 +1,388 @@
+/**
+ * Backend gratuito en Google Apps Script para llega.online/admin.html
+ *
+ * CONFIGURACIÓN EN PROPIEDADES DEL SCRIPT (Configuración del proyecto -> Propiedades de secuencia de comandos):
+ *   - ADMIN_PIN             : Tu PIN secreto para entrar desde el celular (ej. 4829)
+ *   - GITHUB_TOKEN          : Fine-grained Personal Access Token de GitHub con permiso "Contents: Read and write" solo para el repo QR
+ *   - GITHUB_OWNER          : Andrew-Favela
+ *   - GITHUB_REPO           : QR
+ *   - GITHUB_BRANCH         : main
+ *   - GOOGLE_PLACES_API_KEY : (Opcional) Solo si algún día quieres respaldo oficial de Google Places API
+ */
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const body = JSON.parse(raw);
+    const props = PropertiesService.getScriptProperties();
+
+    const expectedPin = (props.getProperty('ADMIN_PIN') || '').trim();
+    if (!expectedPin) {
+      return jsonResponse({ ok: false, error: 'Falta configurar ADMIN_PIN en las Propiedades del Script.' });
+    }
+    if (String(body.pin || '').trim() !== expectedPin) {
+      return jsonResponse({ ok: false, error: 'PIN incorrecto.' });
+    }
+
+    const action = body.action || 'list';
+
+    if (action === 'list') {
+      const gh = readLinksFromGitHub(props);
+      return jsonResponse({ ok: true, links: gh.links });
+    }
+
+    if (action === 'save') {
+      const qrId = String(body.id || '').trim();
+      const inputUrl = String(body.inputUrl || '').trim();
+      const customName = String(body.name || '').trim();
+      const convertToReview = body.convertToReview !== false;
+
+      if (!qrId || !/^\d+$/.test(qrId)) {
+        return jsonResponse({ ok: false, error: 'El número de QR debe ser un número entero positivo.' });
+      }
+      if (!inputUrl) {
+        return jsonResponse({ ok: false, error: 'Debes pegar el link de Google Maps o la URL.' });
+      }
+
+      let finalUrl = inputUrl;
+      let detectedName = '';
+      let placeId = '';
+
+      if (convertToReview) {
+        const resolved = resolveGoogleReviewLink(inputUrl, props);
+        finalUrl = resolved.reviewUrl;
+        detectedName = resolved.businessName || '';
+        placeId = resolved.placeId || '';
+      } else if (!/^https?:\/\//i.test(finalUrl)) {
+        finalUrl = 'https://' + finalUrl;
+      }
+
+      const finalName = customName || detectedName || ('QR #' + qrId);
+      const gh = readLinksFromGitHub(props);
+      const links = gh.links || {};
+
+      links[qrId] = {
+        url: finalUrl,
+        name: finalName,
+        placeId: placeId || undefined,
+        updatedAt: Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd HH:mm')
+      };
+
+      // Limpiar propiedades undefined
+      if (!links[qrId].placeId) delete links[qrId].placeId;
+
+      const commitMsg = 'Activar QR #' + qrId + (finalName ? ' - ' + finalName : '');
+      writeLinksToGitHub(props, links, gh.sha, commitMsg);
+
+      return jsonResponse({
+        ok: true,
+        id: qrId,
+        url: finalUrl,
+        qrUrl: 'https://llega.online/?id=' + qrId,
+        name: finalName,
+        placeId: placeId,
+        links: links
+      });
+    }
+
+    return jsonResponse({ ok: false, error: 'Acción no soportada: ' + action });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err && err.message ? err.message : String(err) });
+  }
+}
+
+function doGet() {
+  return jsonResponse({ ok: true, service: 'llega.online admin backend' });
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ============================================================================
+// GOOGLE MAPS -> LINK DE RESEÑA
+// ============================================================================
+
+function resolveGoogleReviewLink(input, props) {
+  const trimmed = input.trim();
+
+  // 1) Si ya es link de reseña directo
+  if (/search\.google\.com\/local\/writereview\?.*placeid=/i.test(trimmed)) {
+    const m = trimmed.match(/placeid=([A-Za-z0-9_-]+)/i);
+    return {
+      reviewUrl: trimmed,
+      placeId: m ? m[1] : '',
+      businessName: ''
+    };
+  }
+
+  // 2) Si pegaron directamente un Place ID (ChIJ...)
+  if (/^ChIJ[A-Za-z0-9_-]{15,}$/.test(trimmed)) {
+    return {
+      reviewUrl: 'https://search.google.com/local/writereview?placeid=' + trimmed,
+      placeId: trimmed,
+      businessName: ''
+    };
+  }
+
+  // 3) Seguir redirecciones de links cortos (maps.app.goo.gl / goo.gl/maps)
+  const finalUrl = followRedirects(trimmed);
+  let businessName = extractBusinessNameFromUrl(finalUrl);
+
+  // 4) Buscar Place ID directo en la URL final
+  let placeId = extractPlaceIdFromUrl(finalUrl);
+
+  // 5) Si no vino en la URL, leer el HTML de Google Maps y extraer el ChIJ...
+  if (!placeId) {
+    const htmlInfo = fetchPlaceIdFromHtml(finalUrl);
+    if (htmlInfo.placeId) placeId = htmlInfo.placeId;
+    if (!businessName && htmlInfo.businessName) businessName = htmlInfo.businessName;
+  }
+
+  // 6) Respaldo opcional con Google Places API (New) si está configurada la key
+  if (!placeId) {
+    const apiKey = (props.getProperty('GOOGLE_PLACES_API_KEY') || '').trim();
+    if (apiKey && businessName) {
+      const apiResult = lookupPlaceIdViaApi(businessName, finalUrl, apiKey);
+      if (apiResult.placeId) placeId = apiResult.placeId;
+      if (!businessName && apiResult.businessName) businessName = apiResult.businessName;
+    }
+  }
+
+  if (!placeId) {
+    throw new Error(
+      'No se pudo extraer el Place ID de este enlace de Google Maps. ' +
+      'Asegúrate de compartir el perfil del negocio (no una dirección genérica) o desactiva "Generar link de reseña" para guardar el enlace tal cual.'
+    );
+  }
+
+  return {
+    reviewUrl: 'https://search.google.com/local/writereview?placeid=' + placeId,
+    placeId: placeId,
+    businessName: businessName
+  };
+}
+
+function followRedirects(url) {
+  let current = url;
+  if (!/^https?:\/\//i.test(current)) {
+    current = 'https://' + current;
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const res = UrlFetchApp.fetch(current, {
+      followRedirects: false,
+      muteHttpExceptions: true,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'Accept-Language': 'es-MX,es;q=0.9,en;q=0.8'
+      }
+    });
+    const code = res.getResponseCode();
+    if (code >= 300 && code < 400) {
+      const headers = res.getAllHeaders();
+      const loc = headers['Location'] || headers['location'];
+      if (!loc) break;
+      current = loc.startsWith('http') ? loc : resolveRelativeUrl(current, loc);
+    } else {
+      break;
+    }
+  }
+  return current;
+}
+
+function resolveRelativeUrl(base, rel) {
+  const m = base.match(/^(https?:\/\/[^\/]+)/i);
+  const origin = m ? m[1] : '';
+  return rel.startsWith('/') ? origin + rel : origin + '/' + rel;
+}
+
+function extractPlaceIdFromUrl(url) {
+  const patterns = [
+    /!19s(ChIJ[A-Za-z0-9_-]{15,})/,
+    /[?&]place_id=(ChIJ[A-Za-z0-9_-]{15,})/i,
+    /[?&]query_place_id=(ChIJ[A-Za-z0-9_-]{15,})/i,
+    /(ChIJ[A-Za-z0-9_-]{20,})/
+  ];
+  for (let i = 0; i < patterns.length; i++) {
+    const m = url.match(patterns[i]);
+    if (m) return m[1];
+  }
+  return '';
+}
+
+function extractBusinessNameFromUrl(url) {
+  const m = url.match(/\/maps\/place\/([^\/@?]+)/i);
+  if (!m) return '';
+  try {
+    return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim();
+  } catch (e) {
+    return m[1].replace(/\+/g, ' ').trim();
+  }
+}
+
+function fetchPlaceIdFromHtml(url) {
+  const res = UrlFetchApp.fetch(url, {
+    followRedirects: true,
+    muteHttpExceptions: true,
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+      'Accept-Language': 'es-MX,es;q=0.9,en;q=0.8',
+      'Cookie': 'CONSENT=YES+cb.20210720-07-p0.es+FX+410'
+    }
+  });
+  const html = res.getContentText('UTF-8') || '';
+
+  let businessName = '';
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+  if (titleMatch) {
+    businessName = titleMatch[1]
+      .replace(/\s*-\s*Google Maps\s*$/i, '')
+      .replace(/&amp;/g, '&')
+      .replace(/&#39;/g, "'")
+      .trim();
+  }
+
+  // Buscar Place IDs (ChIJ...) embebidos en el payload JSON de Google Maps
+  const matches = html.match(/ChIJ[A-Za-z0-9_-]{20,38}/g) || [];
+  if (matches.length > 0) {
+    // Contar frecuencia: el Place ID principal del negocio suele repetirse varias veces
+    const counts = {};
+    let best = matches[0];
+    let bestCount = 0;
+    for (let i = 0; i < matches.length; i++) {
+      const id = matches[i];
+      counts[id] = (counts[id] || 0) + 1;
+      if (counts[id] > bestCount) {
+        bestCount = counts[id];
+        best = id;
+      }
+    }
+    return { placeId: best, businessName: businessName };
+  }
+
+  return { placeId: '', businessName: businessName };
+}
+
+function lookupPlaceIdViaApi(query, url, apiKey) {
+  const payload = { textQuery: query };
+  const coordMatch = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (coordMatch) {
+    payload.locationBias = {
+      circle: {
+        center: {
+          latitude: parseFloat(coordMatch[1]),
+          longitude: parseFloat(coordMatch[2])
+        },
+        radius: 500.0
+      }
+    };
+  }
+
+  const res = UrlFetchApp.fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'post',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    headers: {
+      'X-Goog-Api-Key': apiKey,
+      'X-Goog-FieldMask': 'places.id,places.displayName'
+    },
+    payload: JSON.stringify(payload)
+  });
+
+  if (res.getResponseCode() !== 200) return { placeId: '', businessName: '' };
+  const data = JSON.parse(res.getContentText('UTF-8'));
+  const first = data && data.places && data.places[0];
+  return {
+    placeId: first ? first.id : '',
+    businessName: first && first.displayName ? first.displayName.text : ''
+  };
+}
+
+// ============================================================================
+// GITHUB API (Leer y actualizar links.json en Andrew-Favela/QR)
+// ============================================================================
+
+function getGitHubConfig(props) {
+  const token = (props.getProperty('GITHUB_TOKEN') || '').trim();
+  const owner = (props.getProperty('GITHUB_OWNER') || 'Andrew-Favela').trim();
+  const repo = (props.getProperty('GITHUB_REPO') || 'QR').trim();
+  const branch = (props.getProperty('GITHUB_BRANCH') || 'main').trim();
+
+  if (!token) {
+    throw new Error('Falta configurar GITHUB_TOKEN en las Propiedades del Script.');
+  }
+  return { token, owner, repo, branch };
+}
+
+function readLinksFromGitHub(props) {
+  const cfg = getGitHubConfig(props);
+  const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/links.json?ref=' + encodeURIComponent(cfg.branch);
+
+  const res = UrlFetchApp.fetch(apiUrl, {
+    method: 'get',
+    muteHttpExceptions: true,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'llega-online-admin'
+    }
+  });
+
+  const code = res.getResponseCode();
+  if (code === 404) {
+    return { links: {}, sha: null };
+  }
+  if (code !== 200) {
+    throw new Error('Error leyendo GitHub (' + code + '): ' + res.getContentText());
+  }
+
+  const fileData = JSON.parse(res.getContentText('UTF-8'));
+  const decoded = Utilities.newBlob(Utilities.base64Decode(fileData.content.replace(/\s/g, ''))).getDataAsString('UTF-8');
+  return {
+    links: JSON.parse(decoded || '{}'),
+    sha: fileData.sha
+  };
+}
+
+function writeLinksToGitHub(props, links, sha, message) {
+  const cfg = getGitHubConfig(props);
+  const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/links.json';
+
+  // Ordenar las llaves numéricamente para mantener links.json limpio
+  const sorted = {};
+  Object.keys(links)
+    .sort((a, b) => Number(a) - Number(b))
+    .forEach(k => { sorted[k] = links[k]; });
+
+  const jsonStr = JSON.stringify(sorted, null, 2) + '\n';
+  const base64Content = Utilities.base64Encode(Utilities.newBlob(jsonStr, 'application/json', 'links.json').getBytes());
+
+  const payload = {
+    message: message,
+    content: base64Content,
+    branch: cfg.branch
+  };
+  if (sha) payload.sha = sha;
+
+  const res = UrlFetchApp.fetch(apiUrl, {
+    method: 'put',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'llega-online-admin'
+    },
+    payload: JSON.stringify(payload)
+  });
+
+  const code = res.getResponseCode();
+  if (code !== 200 && code !== 201) {
+    throw new Error('Error guardando en GitHub (' + code + '): ' + res.getContentText());
+  }
+}

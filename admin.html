@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Llega Admin">
+  <meta name="theme-color" content="#0f172a">
+  <title>Activar Placa — llega.online</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      padding: 16px 16px 48px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      margin: 0 0 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    input[type="url"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .toggle-row span {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .toggle-row small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .alert.show { display: block; }
+    .alert.error { background: var(--danger-bg); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+    .alert.warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; }
+
+    .result-card {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .result-card.show { display: block; }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin: 0 0 10px;
+    }
+
+    .url-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      word-break: break-all;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: var(--success);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .list-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .list-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .qr-badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .client-name {
+      font-weight: 600;
+      font-size: 14px;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .list-url {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .list-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>llega.online</h1>
+          <span>Activador de Placas NFC + QR</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnConfig" type="button">⚙ Config</button>
+    </header>
+
+    <!-- Pantalla de configuración (PIN + URL del Apps Script) -->
+    <section class="card hidden" id="configSection">
+      <h2>Configuración inicial</h2>
+      <div class="field">
+        <label for="cfgApiUrl">URL de tu Google Apps Script (Web App)</label>
+        <input type="url" id="cfgApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div class="field">
+        <label for="cfgPin">PIN de acceso</label>
+        <input type="password" id="cfgPin" inputmode="numeric" placeholder="Tu PIN secreto">
+      </div>
+      <div class="alert error" id="cfgError"></div>
+      <button class="btn-primary" id="btnSaveConfig" type="button">Guardar y Conectar</button>
+    </section>
+
+    <!-- App principal -->
+    <main id="mainSection" class="hidden">
+      <section class="card">
+        <h2>Activar nueva placa</h2>
+
+        <div class="field">
+          <label for="qrId">Número de QR</label>
+          <input type="number" id="qrId" inputmode="numeric" min="1" placeholder="Ej. 15">
+          <div class="quick-pills" id="quickPills"></div>
+        </div>
+
+        <div class="field">
+          <label for="mapsUrl">Link de Google Maps (o URL directa)</label>
+          <div class="input-row">
+            <input type="url" id="mapsUrl" placeholder="https://maps.app.goo.gl/...">
+            <button class="btn-secondary" id="btnPaste" type="button">Pegar</button>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <span>Generar link de reseña Google</span>
+            <small>Convierte el perfil de Maps en enlace directo para dejar reseña</small>
+          </div>
+          <input type="checkbox" id="convertToReview" checked>
+        </label>
+
+        <div class="field">
+          <label for="clientName">Nombre del negocio (opcional)</label>
+          <input type="text" id="clientName" placeholder="Se detecta solo si lo dejas vacío">
+        </div>
+
+        <div class="alert warn" id="overwriteWarn"></div>
+        <div class="alert error" id="formError"></div>
+
+        <button class="btn-primary" id="btnActivate" type="button">
+          ⚡ Generar y Activar QR
+        </button>
+      </section>
+
+      <!-- Resultado listo para copiar al NFC -->
+      <section class="result-card" id="resultCard">
+        <div class="result-title" id="resultTitle">✅ ¡QR activado en llega.online!</div>
+        <div class="url-box" id="resultReviewUrl"></div>
+        <button class="btn-copy" id="btnCopyReview" type="button">📋 Copiar link de reseña (para NFC)</button>
+        <div class="result-actions">
+          <button class="btn-outline" id="btnCopyLlega" type="button">📋 Copiar llega.online</button>
+          <a class="btn-outline" id="btnTestReview" href="#" target="_blank" rel="noopener">🔗 Probar reseña</a>
+        </div>
+      </section>
+
+      <!-- Lista de QRs registrados -->
+      <section class="card">
+        <h2>
+          <span>QRs Activos (<span id="activeCount">0</span>)</span>
+          <button class="icon-btn" id="btnRefresh" type="button">↻ Actualizar</button>
+        </h2>
+        <div class="field">
+          <input type="text" id="searchInput" placeholder="Buscar por número o negocio...">
+        </div>
+        <div id="linksList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    // Si quieres, puedes pegar aquí tu URL de Apps Script después de desplegarlo
+    // para no tener que escribirla si cambias de celular:
+    const DEFAULT_API_URL = '';
+
+    const STORAGE_API = 'llega_api_url';
+    const STORAGE_PIN = 'llega_pin';
+
+    let currentLinks = {};
+    let lastResult = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label || '¡Copiado!');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || '¡Copiado!');
+      }
+    }
+
+    function getConfig() {
+      return {
+        apiUrl: (localStorage.getItem(STORAGE_API) || DEFAULT_API_URL || '').trim(),
+        pin: (localStorage.getItem(STORAGE_PIN) || '').trim()
+      };
+    }
+
+    async function apiCall(payload) {
+      const { apiUrl, pin } = getConfig();
+      if (!apiUrl || !pin) {
+        throw new Error('Configura primero la URL de Apps Script y tu PIN.');
+      }
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, pin }),
+        redirect: 'follow'
+      });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error('Respuesta inválida del servidor. Verifica la URL del Web App.');
+      }
+      if (!data.ok) {
+        throw new Error(data.error || 'Error desconocido en el servidor.');
+      }
+      return data;
+    }
+
+    function nextFreeId(start, end) {
+      for (let i = start; i <= end; i++) {
+        if (!currentLinks[String(i)]) return i;
+      }
+      return null;
+    }
+
+    function renderQuickPills() {
+      const container = $('quickPills');
+      container.innerHTML = '';
+      const nextStand = nextFreeId(1, 144);
+      const nextCard = nextFreeId(145, 204);
+
+      if (nextStand) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill';
+        b.textContent = `Stand libre: #${nextStand}`;
+        b.onclick = () => { $('qrId').value = nextStand; checkOverwrite(); };
+        container.appendChild(b);
+      }
+      if (nextCard) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill';
+        b.textContent = `Tarjeta libre: #${nextCard}`;
+        b.onclick = () => { $('qrId').value = nextCard; checkOverwrite(); };
+        container.appendChild(b);
+      }
+    }
+
+    function checkOverwrite() {
+      const id = $('qrId').value.trim();
+      const warn = $('overwriteWarn');
+      if (id && currentLinks[id]) {
+        const entry = currentLinks[id];
+        const name = typeof entry === 'string' ? entry : (entry.name || entry.url);
+        warn.textContent = `⚠️ El QR #${id} ya está asignado a "${name}". Si continúas se reemplazará.`;
+        warn.classList.add('show');
+      } else {
+        warn.classList.remove('show');
+      }
+    }
+
+    function renderLinksList() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const entries = Object.entries(currentLinks)
+        .map(([id, val]) => {
+          const obj = typeof val === 'string' ? { url: val, name: '' } : val;
+          return { id, url: obj.url || '', name: obj.name || `QR #${id}`, updatedAt: obj.updatedAt || '' };
+        })
+        .sort((a, b) => Number(b.id) - Number(a.id));
+
+      $('activeCount').textContent = entries.length;
+
+      const filtered = q
+        ? entries.filter(e => e.id.includes(q) || e.name.toLowerCase().includes(q) || e.url.toLowerCase().includes(q))
+        : entries;
+
+      const list = $('linksList');
+      if (!filtered.length) {
+        list.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;margin:12px 0;">Sin resultados.</p>';
+        return;
+      }
+
+      list.innerHTML = '';
+      for (const item of filtered) {
+        const el = document.createElement('div');
+        el.className = 'list-item';
+        el.innerHTML = `
+          <div class="list-item-top">
+            <span class="qr-badge">#${item.id}</span>
+            <span class="client-name"></span>
+          </div>
+          <div class="list-url"></div>
+          <div class="list-actions">
+            <button class="mini-btn" data-act="copy-url" type="button">📋 Link</button>
+            <button class="mini-btn" data-act="copy-qr" type="button">📋 llega.online</button>
+            <button class="mini-btn" data-act="edit" type="button">✏️ Editar</button>
+          </div>
+        `;
+        el.querySelector('.client-name').textContent = item.name;
+        el.querySelector('.list-url').textContent = item.url;
+        el.querySelector('[data-act="copy-url"]').onclick = () => copyText(item.url, '¡Link copiado!');
+        el.querySelector('[data-act="copy-qr"]').onclick = () => copyText(`https://llega.online/?id=${item.id}`, '¡Link llega.online copiado!');
+        el.querySelector('[data-act="edit"]').onclick = () => {
+          $('qrId').value = item.id;
+          $('mapsUrl').value = item.url;
+          $('clientName').value = item.name === `QR #${item.id}` ? '' : item.name;
+          $('convertToReview').checked = /maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|maps\.google\.com/i.test(item.url);
+          checkOverwrite();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        list.appendChild(el);
+      }
+    }
+
+    async function loadLinks() {
+      const data = await apiCall({ action: 'list' });
+      currentLinks = data.links || {};
+      renderQuickPills();
+      renderLinksList();
+      checkOverwrite();
+    }
+
+    function showConfig(show) {
+      $('configSection').classList.toggle('hidden', !show);
+      $('mainSection').classList.toggle('hidden', show);
+      if (show) {
+        const cfg = getConfig();
+        $('cfgApiUrl').value = cfg.apiUrl;
+        $('cfgPin').value = cfg.pin;
+      }
+    }
+
+    $('btnConfig').onclick = () => {
+      const isHidden = $('configSection').classList.contains('hidden');
+      showConfig(isHidden);
+    };
+
+    $('btnSaveConfig').onclick = async () => {
+      const apiUrl = $('cfgApiUrl').value.trim();
+      const pin = $('cfgPin').value.trim();
+      const err = $('cfgError');
+      err.classList.remove('show');
+
+      if (!apiUrl || !pin) {
+        err.textContent = 'Ingresa la URL de Apps Script y tu PIN.';
+        err.classList.add('show');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_API, apiUrl);
+      localStorage.setItem(STORAGE_PIN, pin);
+
+      const btn = $('btnSaveConfig');
+      btn.disabled = true;
+      btn.textContent = 'Conectando...';
+      try {
+        await loadLinks();
+        showConfig(false);
+        showToast('¡Conectado!');
+      } catch (e) {
+        err.textContent = e.message;
+        err.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Guardar y Conectar';
+      }
+    };
+
+    $('btnPaste').onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          $('mapsUrl').value = text.trim();
+          autoDetectMaps();
+          showToast('Pegado');
+        }
+      } catch {
+        $('mapsUrl').focus();
+        showToast('Mantén presionado para pegar');
+      }
+    };
+
+    function autoDetectMaps() {
+      const val = $('mapsUrl').value.trim();
+      if (!val) return;
+      const isMaps = /maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|maps\.google\.com|^ChIJ/i.test(val);
+      const isAlreadyReview = /search\.google\.com\/local\/writereview/i.test(val);
+      $('convertToReview').checked = isMaps && !isAlreadyReview;
+    }
+
+    $('mapsUrl').addEventListener('input', autoDetectMaps);
+    $('qrId').addEventListener('input', checkOverwrite);
+    $('searchInput').addEventListener('input', renderLinksList);
+
+    $('btnActivate').onclick = async () => {
+      const id = $('qrId').value.trim();
+      const rawUrl = $('mapsUrl').value.trim();
+      const name = $('clientName').value.trim();
+      const convertToReview = $('convertToReview').checked;
+      const err = $('formError');
+      err.classList.remove('show');
+
+      if (!id || Number(id) < 1) {
+        err.textContent = 'Escribe el número de QR (ej. 15).';
+        err.classList.add('show');
+        return;
+      }
+      if (!rawUrl) {
+        err.textContent = 'Pega el link de Google Maps o la URL del cliente.';
+        err.classList.add('show');
+        return;
+      }
+
+      const btn = $('btnActivate');
+      btn.disabled = true;
+      btn.textContent = '⏳ Generando y actualizando...';
+
+      try {
+        const data = await apiCall({
+          action: 'save',
+          id,
+          inputUrl: rawUrl,
+          name,
+          convertToReview
+        });
+
+        currentLinks = data.links || currentLinks;
+        lastResult = data;
+
+        $('resultTitle').textContent = `✅ QR #${data.id} activado${data.name ? ' — ' + data.name : ''}`;
+        $('resultReviewUrl').textContent = data.url;
+        $('btnTestReview').href = data.url;
+        $('resultCard').classList.add('show');
+
+        renderQuickPills();
+        renderLinksList();
+        checkOverwrite();
+
+        // Limpiar campos para el siguiente cliente
+        $('mapsUrl').value = '';
+        $('clientName').value = '';
+        showToast('¡QR activado! Listo para copiar');
+      } catch (e) {
+        err.textContent = e.message;
+        err.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Generar y Activar QR';
+      }
+    };
+
+    $('btnCopyReview').onclick = () => {
+      if (lastResult) copyText(lastResult.url, '¡Link de reseña copiado!');
+    };
+
+    $('btnCopyLlega').onclick = () => {
+      if (lastResult) copyText(lastResult.qrUrl, '¡Link llega.online copiado!');
+    };
+
+    $('btnRefresh').onclick = async () => {
+      try {
+        await loadLinks();
+        showToast('Lista actualizada');
+      } catch (e) {
+        showToast('Error: ' + e.message);
+      }
+    };
+
+    // Inicio
+    (async function init() {
+      const cfg = getConfig();
+      if (!cfg.apiUrl || !cfg.pin) {
+        showConfig(true);
+        return;
+      }
+      showConfig(false);
+      try {
+        await loadLinks();
+      } catch {
+        showConfig(true);
+      }
+    })();
+  </script>
+</body>
+</html>
