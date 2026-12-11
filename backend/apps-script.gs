@@ -279,17 +279,54 @@ function extractPlaceIdFromUrl(url) {
     const m = url.match(patterns[i]);
     if (m) return m[1];
   }
+
+  // Links de iPhone (?g_st=ic) y Android/Web traen ftid=0x...:0x... o !1s0x...:0x...
+  const ftidMatch = url.match(/(?:ftid=|!1s)0x([0-9a-fA-F]{1,16})(?::|%3A)0x([0-9a-fA-F]{1,16})/i);
+  if (ftidMatch) {
+    return ftidToPlaceId(ftidMatch[1], ftidMatch[2]);
+  }
   return '';
+}
+
+function ftidToPlaceId(hex1, hex2) {
+  const bytes = [0x0a, 0x12, 0x09]
+    .concat(hexToLittleEndianBytes(hex1))
+    .concat([0x11])
+    .concat(hexToLittleEndianBytes(hex2));
+  const signed = bytes.map(function (b) { return b > 127 ? b - 256 : b; });
+  return Utilities.base64EncodeWebSafe(signed).replace(/=+$/, '');
+}
+
+function hexToLittleEndianBytes(hex) {
+  let padded = hex.toLowerCase();
+  while (padded.length < 16) padded = '0' + padded;
+  const out = [];
+  for (let i = 14; i >= 0; i -= 2) {
+    out.push(parseInt(padded.slice(i, i + 2), 16));
+  }
+  return out;
 }
 
 function extractBusinessNameFromUrl(url) {
   const m = url.match(/\/maps\/place\/([^\/@?]+)/i);
-  if (!m) return '';
-  try {
-    return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim();
-  } catch (e) {
-    return m[1].replace(/\+/g, ' ').trim();
+  if (m) {
+    try {
+      return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim();
+    } catch (e) {
+      return m[1].replace(/\+/g, ' ').trim();
+    }
   }
+  // Formato de compartir desde iPhone: ?q=NOMBRE+DEL+NEGOCIO,+Direccion...
+  const qm = url.match(/[?&]q=([^&]+)/i);
+  if (qm) {
+    try {
+      const full = decodeURIComponent(qm[1].replace(/\+/g, ' ')).trim();
+      return full.split(',')[0].trim();
+    } catch (e) {
+      return qm[1].replace(/\+/g, ' ').split(',')[0].trim();
+    }
+  }
+  return '';
 }
 
 function fetchPlaceIdFromHtml(url) {
