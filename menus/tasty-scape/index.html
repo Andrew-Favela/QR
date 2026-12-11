@@ -809,7 +809,6 @@
         <span class="opt-label">¿Cómo recibirás tu pedido? *</span>
         <div class="opt-pills" id="cModePills">
           <button type="button" class="opt-pill active" data-mode="pickup">🛍️ Para recoger</button>
-          <button type="button" class="opt-pill" data-mode="dinein">🍽️ En local</button>
           <button type="button" class="opt-pill" data-mode="delivery">🛵 A domicilio</button>
         </div>
       </div>
@@ -819,14 +818,14 @@
         <input type="text" id="cPickup" placeholder="Ej. En 15 minutos">
       </div>
 
-      <div class="field hidden" id="fTable">
-        <label for="cTable">Mesa / Referencia en local (opcional)</label>
-        <input type="text" id="cTable" placeholder="Ej. Mesa 2 / Barra">
+      <div class="field hidden" id="fAddress">
+        <label for="cAddress">Domicilio *</label>
+        <input type="text" id="cAddress" placeholder="Calle, número y colonia">
       </div>
 
-      <div class="field hidden" id="fAddress">
-        <label for="cAddress">Dirección de entrega y referencias *</label>
-        <textarea id="cAddress" placeholder="Calle, número, colonia y referencias"></textarea>
+      <div class="field hidden" id="fRefs">
+        <label for="cRefs">Referencias (opcional)</label>
+        <textarea id="cRefs" placeholder="Ej. Entre calles, color de casa, portón negro..."></textarea>
       </div>
 
       <div class="opt-group">
@@ -1480,8 +1479,8 @@
           deliveryMode = b.dataset.mode;
           $('cModePills').querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
           $('fPickup').classList.toggle('hidden', deliveryMode !== 'pickup');
-          $('fTable').classList.toggle('hidden', deliveryMode !== 'dinein');
           $('fAddress').classList.toggle('hidden', deliveryMode !== 'delivery');
+          $('fRefs').classList.toggle('hidden', deliveryMode !== 'delivery');
         };
       });
 
@@ -1504,15 +1503,15 @@
         err.classList.add('hidden');
         const name = $('cName').value.trim();
         const pickup = $('cPickup').value.trim();
-        const table = $('cTable').value.trim();
         const address = $('cAddress').value.trim();
+        const refs = $('cRefs').value.trim();
         const cash = $('cCash').value.trim();
         const notes = $('cNotes').value.trim();
 
         if (!name) { err.textContent = 'Escribe tu nombre para tomar el pedido.'; err.classList.remove('hidden'); return; }
-        if (deliveryMode === 'delivery' && !address) { err.textContent = 'Escribe tu dirección de entrega.'; err.classList.remove('hidden'); return; }
+        if (deliveryMode === 'delivery' && !address) { err.textContent = 'Escribe tu domicilio de entrega.'; err.classList.remove('hidden'); return; }
 
-        const modeName = { pickup: 'Para recoger', dinein: 'En local', delivery: 'A domicilio' }[deliveryMode];
+        const modeName = { pickup: 'Para recoger', delivery: 'A domicilio' }[deliveryMode];
         const lines = [
           `🥐☕ *NUEVO PEDIDO — ${STORE.name}*`,
           '',
@@ -1520,8 +1519,10 @@
           `📦 *Modalidad:* ${modeName}`
         ];
         if (deliveryMode === 'pickup' && pickup) lines.push(`⏰ *Pasa en:* ${pickup}`);
-        if (deliveryMode === 'dinein' && table) lines.push(`🪑 *Ubicación/Mesa:* ${table}`);
-        if (deliveryMode === 'delivery') lines.push(`📍 *Dirección:* ${address}`);
+        if (deliveryMode === 'delivery') {
+          lines.push(`📍 *Domicilio:* ${address}`);
+          if (refs) lines.push(`🧭 *Referencias:* ${refs}`);
+        }
         lines.push('', '🛒 *Productos:*');
 
         let total = 0;
