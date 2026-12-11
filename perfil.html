@@ -1283,7 +1283,7 @@
       function isSafeImageSrc(src) {
         if (typeof src !== 'string') return false;
         const s = src.trim();
-        return /^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s);
+        return /^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s) || /^menus\/[a-z0-9/_.-]+\.(png|jpe?g|webp|gif)$/i.test(s);
       }
 
       function cleanPhone(raw) {

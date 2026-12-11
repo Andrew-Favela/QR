@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FDF8F5">
+  <title>Pedir en Línea | Tasty Scape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FDF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F7ECE6;
+      --ink: #1F1512;
+      --muted: #6E5E58;
+      --brand: #C81010;
+      --brand-dark: #A10B0B;
+      --brand-soft: rgba(200, 16, 16, 0.09);
+      --border: rgba(31, 21, 18, 0.09);
+      --shadow: 0 10px 26px rgba(31, 21, 18, 0.06);
+      --whatsapp: #25D366;
+      --whatsapp-ink: #052e16;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 120px;
+    }
+
+    /* Branded Clean Modern Header */
+    .hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F5 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-static-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hero-brand {
+      text-align: center;
+    }
+
+    .hero-logo {
+      max-width: 225px;
+      width: 68%;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .hero-tagline {
+      margin: 0 auto 10px;
+      max-width: 340px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .milk-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid rgba(200, 16, 16, 0.18);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .milk-banner strong { color: var(--brand); }
+
+    /* Featured Horizontal Carousel */
+    .section-block {
+      padding: 18px 16px 4px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--brand);
+      margin: 0 0 3px;
+    }
+
+    .section-heading {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 21px;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .featured-scroll {
+      display: flex;
+      gap: 11px;
+      overflow-x: auto;
+      padding: 2px 16px 12px;
+      scrollbar-width: none;
+    }
+    .featured-scroll::-webkit-scrollbar { display: none; }
+
+    .featured-card {
+      flex: 0 0 168px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s;
+    }
+    .featured-card:active { transform: scale(0.97); }
+
+    .featured-img-wrap {
+      position: relative;
+      height: 134px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-bottom: 1px solid rgba(31, 21, 18, 0.05);
+    }
+
+    .featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .badge-float {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .featured-body {
+      padding: 10px 11px 11px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+
+    .featured-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .mini-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sticky Category Nav */
+    .cat-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(253, 248, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Product Cards */
+    .menu-list {
+      padding: 4px 16px 0;
+    }
+
+    .cat-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 19px;
+      margin: 20px 0 10px;
+      color: var(--ink);
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.13s;
+    }
+    .prod-card:active { transform: scale(0.99); }
+
+    .prod-thumb-box {
+      width: 90px;
+      height: 90px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid rgba(31, 21, 18, 0.06);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .prod-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .prod-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prod-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .prod-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 3px;
+      line-height: 1.2;
+    }
+
+    .prod-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin: 0 0 8px;
+    }
+
+    .prod-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .btn-add {
+      border: 1px solid rgba(200, 16, 16, 0.28);
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-add.in-cart {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Floating Cart Bar — ONLY visible when cart has >= 1 item */
+    .cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 480px;
+      z-index: 60;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 34px rgba(200, 16, 16, 0.36);
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cart-pill {
+      background: rgba(0, 0, 0, 0.22);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Modals / Bottom Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(31, 21, 18, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px max(22px, env(safe-area-inset-bottom));
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-head h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      height: 170px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .opt-group { margin-bottom: 14px; }
+    .opt-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .opt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .opt-pill {
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-pill.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 14px;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 9px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 64px; }
+    .field input:focus, .field textarea:focus { border-color: var(--brand); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--whatsapp);
+      color: var(--whatsapp-ink);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cart-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .cart-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .cart-card-opts {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .cart-note-in {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+    .cart-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-rm {
+      background: none;
+      border: none;
+      color: #DC2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--brand-soft);
+      border: 1px solid rgba(200, 16, 16, 0.25);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .total-box strong { font-size: 19px; color: var(--brand); }
+
+    .transfer-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--brand);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .err-box {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer {
+      text-align: center;
+      padding: 26px 16px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <a class="btn-back" href="../../perfil.html?id=193">← Volver</a>
+        <a class="btn-static-pill" href="menu.html">📖 Ver Menú</a>
+      </div>
+      <div class="hero-brand">
+        <img class="hero-logo" src="assets/logo-wide.png" alt="Tasty Scape">
+        <p class="hero-tagline">Cafés de especialidad, bebidas de autor y repostería artesanal recién hecha en Monterrey.</p>
+        <div class="milk-banner">🥛 Leche Entera · Deslactosada · <strong>Avena (+$15)</strong></div>
+      </div>
+    </header>
+
+    <section class="section-block">
+      <p class="section-kicker">Imperdibles</p>
+      <h2 class="section-heading">Los favoritos de Tasty Scape</h2>
+    </section>
+    <div id="featuredScroll" class="featured-scroll"></div>
+
+    <nav id="catNav" class="cat-nav"></nav>
+    <main id="menuList" class="menu-list"></main>
+
+    <footer class="footer">
+      Menú interactivo por <a href="https://clienteo.online/" target="_blank" rel="noopener">Clienteo</a>
+    </footer>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE CARRITO (SOLO APARECE SI HAY PRODUCTOS) -->
+  <button type="button" id="cartBar" class="cart-bar hidden">
+    <span style="display:inline-flex;align-items:center;gap:9px;">
+      <span class="cart-pill" id="cartBarCount">0</span>
+      <span>Ver carrito / Pedir</span>
+    </span>
+    <span id="cartBarTotal">$0</span>
+  </button>
+
+  <!-- MODAL: PERSONALIZAR PRODUCTO + COMENTARIOS -->
+  <div id="prodModal" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="pmName">Producto</h3>
+        <button type="button" class="btn-close" id="pmClose">×</button>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="pmImg" src="" alt="">
+      </div>
+      <p id="pmDesc" style="margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45;"></p>
+
+      <div id="pmSizeWrap" class="opt-group hidden">
+        <span class="opt-label">Tamaño</span>
+        <div class="opt-pills" id="pmSizePills"></div>
+      </div>
+
+      <div id="pmTempWrap" class="opt-group hidden">
+        <span class="opt-label">Preparación</span>
+        <div class="opt-pills" id="pmTempPills"></div>
+      </div>
+
+      <div id="pmMilkWrap" class="opt-group hidden">
+        <span class="opt-label">Tipo de leche</span>
+        <div class="opt-pills" id="pmMilkPills"></div>
+      </div>
+
+      <div id="pmExtraWrap" class="opt-group hidden">
+        <span class="opt-label" id="pmExtraLabel">Topping (opcional)</span>
+        <div class="opt-pills" id="pmExtraPills"></div>
+      </div>
+
+      <div class="qty-row">
+        <span id="pmPrice" class="price-tag" style="font-size:21px;">$0</span>
+        <div class="qty-ctrl">
+          <button type="button" class="qty-btn" id="pmMinus">−</button>
+          <span id="pmQty" style="min-width:24px;text-align:center;font-weight:800;">1</span>
+          <button type="button" class="qty-btn" id="pmPlus">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pmNote">Comentarios para este producto (opcional)</label>
+        <textarea id="pmNote" placeholder="Ej. Poco hielo, menos dulce, extra canela, sin crema..."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="pmAddBtn">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CARRITO Y ENVÍO A WHATSAPP -->
+  <div id="cartModal" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>Tu Pedido</h3>
+        <button type="button" class="btn-close" id="cmClose">×</button>
+      </div>
+
+      <div id="cmItems"></div>
+
+      <div class="total-box">
+        <span>Total estimado</span>
+        <strong id="cmTotal">$0</strong>
+      </div>
+
+      <div class="field">
+        <label for="cName">Tu nombre *</label>
+        <input type="text" id="cName" placeholder="Ej. Sofía Garza" autocomplete="name">
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">¿Cómo recibirás tu pedido? *</span>
+        <div class="opt-pills" id="cModePills">
+          <button type="button" class="opt-pill active" data-mode="pickup">🛍️ Para recoger</button>
+          <button type="button" class="opt-pill" data-mode="dinein">🍽️ En local</button>
+          <button type="button" class="opt-pill" data-mode="delivery">🛵 A domicilio</button>
+        </div>
+      </div>
+
+      <div class="field" id="fPickup">
+        <label for="cPickup">¿En cuánto tiempo pasas? (opcional)</label>
+        <input type="text" id="cPickup" placeholder="Ej. En 15 minutos">
+      </div>
+
+      <div class="field hidden" id="fTable">
+        <label for="cTable">Mesa / Referencia en local (opcional)</label>
+        <input type="text" id="cTable" placeholder="Ej. Mesa 2 / Barra">
+      </div>
+
+      <div class="field hidden" id="fAddress">
+        <label for="cAddress">Dirección de entrega y referencias *</label>
+        <textarea id="cAddress" placeholder="Calle, número, colonia y referencias"></textarea>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Método de pago *</span>
+        <div class="opt-pills" id="cPayPills">
+          <button type="button" class="opt-pill active" data-pay="Efectivo">💵 Efectivo</button>
+          <button type="button" class="opt-pill" data-pay="Transferencia">🏦 Transferencia</button>
+          <button type="button" class="opt-pill" data-pay="Tarjeta">💳 Tarjeta</button>
+        </div>
+      </div>
+
+      <div class="field" id="fCash">
+        <label for="cCash">¿Con cuánto pagas? (opcional)</label>
+        <input type="text" id="cCash" placeholder="Ej. Billete de $200">
+      </div>
+
+      <div id="fTransfer" class="transfer-box hidden">
+        <div style="margin-bottom:7px;">
+          <strong>Nubank (CLABE):</strong> 6381 8000 0120 1224 64<br>
+          <span style="color:var(--muted);">Beneficiario: Angela Paola Villagran Aguirre</span>
+        </div>
+        <button type="button" id="btnCopyClabe" class="btn-add in-cart" style="padding:6px 11px;">Copiar CLABE</button>
+      </div>
+
+      <div class="field">
+        <label for="cNotes">Notas generales del pedido (opcional)</label>
+        <textarea id="cNotes" placeholder="Ej. Popotes, servilletas extra..."></textarea>
+      </div>
+
+      <div id="cmErr" class="err-box hidden"></div>
+
+      <button type="button" class="btn-wa" id="btnSendWa">
+        <span>Enviar pedido por WhatsApp →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Agregado al carrito ✓</div>
+
+  <script>
+    (function () {
+      const STORE = {
+        name: 'Tasty Scape',
+        whatsapp: '528120760670',
+        clabe: '638180000120122464'
+      };
+
+      const MILK_OPTIONS = [
+        { label: 'Entera', extra: 0 },
+        { label: 'Deslactosada', extra: 0 },
+        { label: 'Leche de avena (+$15)', extra: 15 }
+      ];
+
+      const PRODUCTS = [
+        // PANADERÍA & POSTRES
+        {
+          id: 'crocheese',
+          category: 'Panadería & Postres',
+          name: 'Crocheese',
+          description: 'Croissant con queso manchego, jamón, queso amarillo y mantequilla con ajo.',
+          price: 70,
+          badge: 'Favorito',
+          featured: true,
+          image: 'assets/products/crocheese.jpg'
+        },
+        {
+          id: 'rol-canela',
+          category: 'Panadería & Postres',
+          name: 'Rol de Canela',
+          description: 'Rol de canela suave con betún de queso crema. Puede llevar Oreo, Pistache o Lotus.',
+          price: 50,
+          badge: 'Recién horneado',
+          featured: true,
+          extraLabel: 'Elige tu topping',
+          extraOptions: ['Solo betún', 'Con Oreo', 'Con Pistache', 'Con Lotus'],
+          image: 'assets/products/rol-canela.jpg'
+        },
+
+        // ESPECIALES DE LA CASA
+        {
+          id: 'dulce-crunch',
+          category: 'Especiales de la Casa',
+          name: 'Dulce Crunch',
+          description: '2 shots de espresso, leche, Lotus, foam de vainilla y galleta Lotus.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          badge: 'Más pedido',
+          featured: true,
+          image: 'assets/products/dulce-crunch.jpg'
+        },
+        {
+          id: 'lucky-latte',
+          category: 'Especiales de la Casa',
+          name: 'Lucky Latte',
+          description: '2 shots de espresso, leche, foam de vainilla y Lucky Charms.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          badge: 'Favorito',
+          featured: true,
+          image: 'assets/products/lucky-latte.jpg'
+        },
+        {
+          id: 'pistachio-cream',
+          category: 'Especiales de la Casa',
+          name: 'Pistachio Cream',
+          description: '2 shots de espresso, leche, syrup de pistachio, foam de vainilla, decorado con pistachio.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          badge: 'Top',
+          featured: true,
+          image: 'assets/products/pistachio-cream.jpg'
+        },
+        {
+          id: 'doradito',
+          category: 'Especiales de la Casa',
+          name: 'Doradito',
+          description: '2 shots de espresso, leche, cajeta, foam de vainilla, decorado con 2 bombones tostados.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          badge: 'Especial',
+          featured: true,
+          image: 'assets/products/doradito.jpg'
+        },
+        {
+          id: 'dulce-pecado',
+          category: 'Especiales de la Casa',
+          name: 'Dulce Pecado',
+          description: '2 shots de espresso, leche, Nutella, foam de vainilla, decorado con puffs de chocolate.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          image: 'assets/products/dulce-pecado.jpg'
+        },
+        {
+          id: 'tres-suspiros',
+          category: 'Especiales de la Casa',
+          name: 'Tres Suspiros',
+          description: '2 shots de espresso, 3 leches, foam de vainilla, galleta María y canela.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          image: 'assets/products/tres-suspiros.jpg'
+        },
+        {
+          id: 'mazalatte',
+          category: 'Especiales de la Casa',
+          name: 'Mazalatte',
+          description: '2 shots de espresso, mazapán, leche, lechera y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          hasMilk: true,
+          image: 'assets/products/mazalatte.jpg'
+        },
+        {
+          id: 'horchata-latte',
+          category: 'Especiales de la Casa',
+          name: 'Horchata Latte',
+          description: '2 shots de espresso, agua de horchata, foam de vainilla y galleta María.',
+          sizes: [{ label: '16 oz', price: 65 }, { label: '20 oz', price: 85 }],
+          image: 'assets/products/horchata-latte.jpg'
+        },
+        {
+          id: 'morenita',
+          category: 'Especiales de la Casa',
+          name: 'Morenita',
+          description: '2 shots de espresso con azúcar mascabado, foam de vainilla y canela.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/morenita.jpg'
+        },
+        {
+          id: 'pumpkin-spice',
+          category: 'Especiales de la Casa',
+          name: 'Pumpkin Spice',
+          description: '2 shots de espresso, leche, syrup de calabaza, foam de vainilla y canela.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/pumpkin-spice.jpg'
+        },
+
+        // LATTES & SABORES
+        {
+          id: 'snow-latte',
+          category: 'Lattes & Sabores',
+          name: 'Snow Latte',
+          description: '2 shots de espresso, leche, syrup de white chocolate y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/snow-latte.jpg'
+        },
+        {
+          id: 'cookie-dream',
+          category: 'Lattes & Sabores',
+          name: 'Cookie Dream',
+          description: '2 shots de espresso, leche, syrup de cookie y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/cookie-dream.jpg'
+        },
+        {
+          id: 'dulce-avellana',
+          category: 'Lattes & Sabores',
+          name: 'Dulce Avellana',
+          description: '2 shots de espresso, leche, syrup de avellana y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/dulce-avellana.jpg'
+        },
+        {
+          id: 'cheesecake-kiss',
+          category: 'Lattes & Sabores',
+          name: 'Cheesecake Kiss',
+          description: '2 shots de espresso, leche, syrup de cheesecake y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/cheesecake-kiss.jpg'
+        },
+        {
+          id: 'ola-coco',
+          category: 'Lattes & Sabores',
+          name: 'Ola de Coco',
+          description: '2 shots de espresso, leche, syrup de coco, foam de vainilla, decorado con coco rallado.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/ola-coco.jpg'
+        },
+        {
+          id: 'acaramelado',
+          category: 'Lattes & Sabores',
+          name: 'Acaramelado',
+          description: '2 shots de espresso, leche, syrup de caramelo y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/acaramelado.jpg'
+        },
+        {
+          id: 'melate-latte',
+          category: 'Lattes & Sabores',
+          name: 'Melate Latte',
+          description: '2 shots de espresso, leche, jarabe de vainilla y foam de vainilla.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/melate-latte.jpg'
+        },
+
+        // MATCHA & REFRESCANTES
+        {
+          id: 'matcha-horchata',
+          category: 'Matcha & Refrescantes',
+          name: 'Matcha Horchata',
+          description: 'Matcha, agua de horchata y foam.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          image: 'assets/products/matcha-horchata.jpg'
+        },
+        {
+          id: 'matchita',
+          category: 'Matcha & Refrescantes',
+          name: 'Matchita',
+          description: 'Matcha con leche a elegir.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          hasMilk: true,
+          image: 'assets/products/matchita.jpg'
+        },
+        {
+          id: 'sol-limon',
+          category: 'Matcha & Refrescantes',
+          name: 'Sol de Limón',
+          description: 'Té de limón refrescante en las rocas.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          image: 'assets/products/sol-limon.jpg'
+        },
+        {
+          id: 'espresso-tonic',
+          category: 'Matcha & Refrescantes',
+          name: 'Espresso Tonic',
+          description: '2 shots de espresso, agua mineral y jugo de naranja.',
+          sizes: [{ label: '16 oz', price: 60 }, { label: '20 oz', price: 80 }],
+          image: 'assets/products/espresso-tonic.jpg'
+        },
+
+        // CLÁSICOS
+        {
+          id: 'latte',
+          category: 'Clásicos',
+          name: 'Latte',
+          description: '2 shots de espresso y leche (puede ser frío o caliente).',
+          price: 60,
+          tempOptions: ['Frío', 'Caliente'],
+          hasMilk: true,
+          image: 'assets/products/latte.jpg'
+        },
+        {
+          id: 'americano',
+          category: 'Clásicos',
+          name: 'Americano',
+          description: '2 shots de espresso y agua (puede ser frío o caliente).',
+          price: 60,
+          tempOptions: ['Frío', 'Caliente'],
+          image: 'assets/products/americano.jpg'
+        },
+        {
+          id: 'capuccino',
+          category: 'Clásicos',
+          name: 'Capuccino',
+          description: '2 shots de espresso y leche cremosa.',
+          price: 60,
+          hasMilk: true,
+          image: 'assets/products/capuccino.jpg'
+        }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      let activeCat = 'Todos';
+      let cart = [];
+      let curProd = null;
+      let curQty = 1;
+      let curSize = null;
+      let curTemp = '';
+      let curMilk = null;
+      let curExtra = '';
+      let deliveryMode = 'pickup';
+      let payMethod = 'Efectivo';
+
+      function money(n) {
+        return '$' + (Number(n) || 0).toLocaleString('es-MX');
+      }
+
+      function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 2000);
+      }
+
+      function basePrice(p) {
+        return p.sizes ? p.sizes[0].price : p.price;
+      }
+
+      function renderFeatured() {
+        const wrap = $('featuredScroll');
+        wrap.innerHTML = '';
+        PRODUCTS.filter(p => p.featured).forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'featured-card';
+          card.onclick = () => openModal(p);
+          card.innerHTML = `
+            <div class="featured-img-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              ${p.badge ? `<span class="badge-float">${p.badge}</span>` : ''}
+            </div>
+            <div class="featured-body">
+              <div class="featured-title">${p.name}</div>
+              <div class="featured-foot">
+                <span class="price-tag">${p.sizes ? 'Desde ' : ''}${money(basePrice(p))}</span>
+                <button type="button" class="mini-plus">+</button>
+              </div>
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderCats() {
+        const cats = ['Todos', ...new Set(PRODUCTS.map(p => p.category))];
+        const nav = $('catNav');
+        nav.innerHTML = '';
+        cats.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+          b.textContent = c;
+          b.onclick = () => { activeCat = c; renderCats(); renderMenu(); };
+          nav.appendChild(b);
+        });
+      }
+
+      function renderMenu() {
+        const list = $('menuList');
+        list.innerHTML = '';
+        const grouped = {};
+        PRODUCTS.forEach((p) => {
+          if (activeCat !== 'Todos' && p.category !== activeCat) return;
+          if (!grouped[p.category]) grouped[p.category] = [];
+          grouped[p.category].push(p);
+        });
+
+        Object.keys(grouped).forEach((cat) => {
+          const h = document.createElement('h3');
+          h.className = 'cat-title';
+          h.textContent = cat;
+          list.appendChild(h);
+
+          grouped[cat].forEach((p) => {
+            const qty = cart.filter(c => c.id === p.id).reduce((s, c) => s + c.qty, 0);
+            const priceLine = p.sizes
+              ? `<span class="price-tag">${money(p.sizes[0].price)} <span style="font-weight:600;font-size:12px;color:var(--muted);">/ ${money(p.sizes[1].price)}</span></span><span class="price-sub">${p.sizes[0].label} · ${p.sizes[1].label}</span>`
+              : `<span class="price-tag">${money(p.price)}</span>`;
+
+            const card = document.createElement('div');
+            card.className = 'prod-card';
+            card.onclick = () => openModal(p);
+            card.innerHTML = `
+              <div class="prod-thumb-box">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+              </div>
+              <div class="prod-info">
+                ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+                <div class="prod-name">${p.name}</div>
+                <div class="prod-desc">${p.description}</div>
+                <div class="prod-bottom">
+                  <div>${priceLine}</div>
+                  <button type="button" class="btn-add ${qty > 0 ? 'in-cart' : ''}">${qty > 0 ? `+ Agregar (${qty})` : '+ Agregar'}</button>
+                </div>
+              </div>
+            `;
+            list.appendChild(card);
+          });
+        });
+      }
+
+      function openModal(p) {
+        curProd = p;
+        curQty = 1;
+        curSize = p.sizes ? p.sizes[0] : null;
+        curTemp = p.tempOptions ? p.tempOptions[0] : '';
+        curMilk = p.hasMilk ? MILK_OPTIONS[0] : null;
+        curExtra = p.extraOptions ? p.extraOptions[0] : '';
+
+        $('pmName').textContent = p.name;
+        $('pmImg').src = p.image;
+        $('pmImg').alt = p.name;
+        $('pmDesc').textContent = p.description;
+        $('pmQty').textContent = '1';
+        $('pmNote').value = '';
+
+        // Sizes
+        const sw = $('pmSizeWrap'), sp = $('pmSizePills');
+        sp.innerHTML = '';
+        if (p.sizes) {
+          sw.classList.remove('hidden');
+          p.sizes.forEach((s) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-pill' + (s === curSize ? ' active' : '');
+            b.textContent = `${s.label} (${money(s.price)})`;
+            b.onclick = () => {
+              curSize = s;
+              sp.querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+              updateModalPrice();
+            };
+            sp.appendChild(b);
+          });
+        } else {
+          sw.classList.add('hidden');
+        }
+
+        // Temp
+        const tw = $('pmTempWrap'), tp = $('pmTempPills');
+        tp.innerHTML = '';
+        if (p.tempOptions) {
+          tw.classList.remove('hidden');
+          p.tempOptions.forEach((t) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-pill' + (t === curTemp ? ' active' : '');
+            b.textContent = t;
+            b.onclick = () => {
+              curTemp = t;
+              tp.querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+            };
+            tp.appendChild(b);
+          });
+        } else {
+          tw.classList.add('hidden');
+        }
+
+        // Milk
+        const mw = $('pmMilkWrap'), mp = $('pmMilkPills');
+        mp.innerHTML = '';
+        if (p.hasMilk) {
+          mw.classList.remove('hidden');
+          MILK_OPTIONS.forEach((m) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-pill' + (m === curMilk ? ' active' : '');
+            b.textContent = m.label;
+            b.onclick = () => {
+              curMilk = m;
+              mp.querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+              updateModalPrice();
+            };
+            mp.appendChild(b);
+          });
+        } else {
+          mw.classList.add('hidden');
+        }
+
+        // Extra (e.g. Rol de Canela topping)
+        const ew = $('pmExtraWrap'), ep = $('pmExtraPills');
+        ep.innerHTML = '';
+        if (p.extraOptions) {
+          $('pmExtraLabel').textContent = p.extraLabel || 'Opciones';
+          ew.classList.remove('hidden');
+          p.extraOptions.forEach((ex) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-pill' + (ex === curExtra ? ' active' : '');
+            b.textContent = ex;
+            b.onclick = () => {
+              curExtra = ex;
+              ep.querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+            };
+            ep.appendChild(b);
+          });
+        } else {
+          ew.classList.add('hidden');
+        }
+
+        updateModalPrice();
+        $('prodModal').classList.remove('hidden');
+      }
+
+      function computeUnitPrice() {
+        if (!curProd) return 0;
+        const base = curSize ? curSize.price : curProd.price;
+        const milkExtra = curMilk ? curMilk.extra : 0;
+        return base + milkExtra;
+      }
+
+      function updateModalPrice() {
+        const unit = computeUnitPrice();
+        $('pmPrice').textContent = money(unit);
+        $('pmAddBtn').textContent = `Agregar al carrito · ${money(unit * curQty)}`;
+      }
+
+      function updateCartBar() {
+        const count = cart.reduce((s, c) => s + c.qty, 0);
+        const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+        const bar = $('cartBar');
+        if (count > 0) {
+          $('cartBarCount').textContent = String(count);
+          $('cartBarTotal').textContent = money(total);
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+        renderMenu();
+      }
+
+      function renderCart() {
+        const wrap = $('cmItems');
+        wrap.innerHTML = '';
+        if (!cart.length) {
+          $('cartModal').classList.add('hidden');
+          updateCartBar();
+          return;
+        }
+        let total = 0;
+        cart.forEach((it, idx) => {
+          const sub = it.unitPrice * it.qty;
+          total += sub;
+          const card = document.createElement('div');
+          card.className = 'cart-card';
+          card.innerHTML = `
+            <div class="cart-card-top">
+              <span>${it.qty}x ${it.name}</span>
+              <span style="color:var(--brand);">${money(sub)}</span>
+            </div>
+            ${it.optsText ? `<div class="cart-card-opts">${it.optsText}</div>` : ''}
+          `;
+          const noteIn = document.createElement('input');
+          noteIn.type = 'text';
+          noteIn.className = 'cart-note-in';
+          noteIn.placeholder = 'Comentario para este producto...';
+          noteIn.value = it.note || '';
+          noteIn.oninput = (e) => { it.note = e.target.value; };
+          card.appendChild(noteIn);
+
+          const foot = document.createElement('div');
+          foot.className = 'cart-card-foot';
+          const ctrl = document.createElement('div');
+          ctrl.className = 'qty-ctrl';
+          ctrl.style.padding = '3px 7px';
+          ctrl.style.gap = '10px';
+          const bMin = document.createElement('button');
+          bMin.type = 'button';
+          bMin.className = 'qty-btn';
+          bMin.style.cssText = 'width:26px;height:26px;font-size:15px;';
+          bMin.textContent = '−';
+          bMin.onclick = () => {
+            if (it.qty > 1) it.qty--;
+            else cart.splice(idx, 1);
+            updateCartBar();
+            renderCart();
+          };
+          const qTxt = document.createElement('span');
+          qTxt.style.fontWeight = '800';
+          qTxt.textContent = String(it.qty);
+          const bPlu = document.createElement('button');
+          bPlu.type = 'button';
+          bPlu.className = 'qty-btn';
+          bPlu.style.cssText = 'width:26px;height:26px;font-size:15px;';
+          bPlu.textContent = '+';
+          bPlu.onclick = () => { it.qty++; updateCartBar(); renderCart(); };
+          ctrl.append(bMin, qTxt, bPlu);
+
+          const bRm = document.createElement('button');
+          bRm.type = 'button';
+          bRm.className = 'btn-rm';
+          bRm.textContent = 'Quitar';
+          bRm.onclick = () => { cart.splice(idx, 1); updateCartBar(); renderCart(); };
+
+          foot.append(ctrl, bRm);
+          card.appendChild(foot);
+          wrap.appendChild(card);
+        });
+        $('cmTotal').textContent = money(total);
+      }
+
+      // Events
+      $('pmClose').onclick = () => $('prodModal').classList.add('hidden');
+      $('prodModal').onclick = (e) => { if (e.target === $('prodModal')) $('prodModal').classList.add('hidden'); };
+      $('pmMinus').onclick = () => { if (curQty > 1) { curQty--; $('pmQty').textContent = String(curQty); updateModalPrice(); } };
+      $('pmPlus').onclick = () => { curQty++; $('pmQty').textContent = String(curQty); updateModalPrice(); };
+
+      $('pmAddBtn').onclick = () => {
+        if (!curProd) return;
+        const unitPrice = computeUnitPrice();
+        const optsArr = [
+          curSize ? curSize.label : '',
+          curTemp || '',
+          curMilk ? 'Leche ' + curMilk.label.replace(/^Leche de /i, '') : '',
+          curExtra || ''
+        ].filter(Boolean);
+        const optsText = optsArr.join(' · ');
+        const note = $('pmNote').value.trim();
+
+        const same = cart.find(c => c.id === curProd.id && c.optsText === optsText && c.note === note);
+        if (same) same.qty += curQty;
+        else cart.push({ id: curProd.id, name: curProd.name, unitPrice, qty: curQty, optsText, note });
+
+        $('prodModal').classList.add('hidden');
+        updateCartBar();
+        toast('Agregado al carrito ✓');
+      };
+
+      $('cartBar').onclick = () => { $('cmErr').classList.add('hidden'); renderCart(); $('cartModal').classList.remove('hidden'); };
+      $('cmClose').onclick = () => $('cartModal').classList.add('hidden');
+      $('cartModal').onclick = (e) => { if (e.target === $('cartModal')) $('cartModal').classList.add('hidden'); };
+
+      $('cModePills').querySelectorAll('.opt-pill').forEach((b) => {
+        b.onclick = () => {
+          deliveryMode = b.dataset.mode;
+          $('cModePills').querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+          $('fPickup').classList.toggle('hidden', deliveryMode !== 'pickup');
+          $('fTable').classList.toggle('hidden', deliveryMode !== 'dinein');
+          $('fAddress').classList.toggle('hidden', deliveryMode !== 'delivery');
+        };
+      });
+
+      $('cPayPills').querySelectorAll('.opt-pill').forEach((b) => {
+        b.onclick = () => {
+          payMethod = b.dataset.pay;
+          $('cPayPills').querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+          $('fCash').classList.toggle('hidden', payMethod !== 'Efectivo');
+          $('fTransfer').classList.toggle('hidden', payMethod !== 'Transferencia');
+        };
+      });
+
+      $('btnCopyClabe').onclick = async () => {
+        try { await navigator.clipboard.writeText(STORE.clabe); } catch {}
+        toast('¡CLABE copiada! ✓');
+      };
+
+      $('btnSendWa').onclick = () => {
+        const err = $('cmErr');
+        err.classList.add('hidden');
+        const name = $('cName').value.trim();
+        const pickup = $('cPickup').value.trim();
+        const table = $('cTable').value.trim();
+        const address = $('cAddress').value.trim();
+        const cash = $('cCash').value.trim();
+        const notes = $('cNotes').value.trim();
+
+        if (!name) { err.textContent = 'Escribe tu nombre para tomar el pedido.'; err.classList.remove('hidden'); return; }
+        if (deliveryMode === 'delivery' && !address) { err.textContent = 'Escribe tu dirección de entrega.'; err.classList.remove('hidden'); return; }
+
+        const modeName = { pickup: 'Para recoger', dinein: 'En local', delivery: 'A domicilio' }[deliveryMode];
+        const lines = [
+          `🥐☕ *NUEVO PEDIDO — ${STORE.name}*`,
+          '',
+          `👤 *Cliente:* ${name}`,
+          `📦 *Modalidad:* ${modeName}`
+        ];
+        if (deliveryMode === 'pickup' && pickup) lines.push(`⏰ *Pasa en:* ${pickup}`);
+        if (deliveryMode === 'dinein' && table) lines.push(`🪑 *Ubicación/Mesa:* ${table}`);
+        if (deliveryMode === 'delivery') lines.push(`📍 *Dirección:* ${address}`);
+        lines.push('', '🛒 *Productos:*');
+
+        let total = 0;
+        cart.forEach((it) => {
+          const sub = it.unitPrice * it.qty;
+          total += sub;
+          lines.push(`• ${it.qty}x ${it.name}${it.optsText ? ` (${it.optsText})` : ''} — ${money(sub)}`);
+          if (it.note) lines.push(`   ↳ _Nota: ${it.note}_`);
+        });
+
+        lines.push('', `💰 *Total estimado:* ${money(total)}`);
+        lines.push(`💳 *Método de pago:* ${payMethod}`);
+        if (payMethod === 'Efectivo' && cash) lines.push(`💵 *Paga con:* ${cash}`);
+        if (notes) lines.push(`📝 *Notas generales:* ${notes}`);
+
+        window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      };
+
+      renderFeatured();
+      renderCats();
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

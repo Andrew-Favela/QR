@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FDF8F5">
+  <title>Menú | Tasty Scape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FDF8F5;
+      color: #1F1512;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 16, 16, 0.12);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FDF8F5;
+      border: 1px solid rgba(31, 21, 18, 0.12);
+      color: #1F1512;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+    .btn-order-link {
+      background: #C81010;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pages {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .page-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 21, 18, 0.08);
+      box-shadow: 0 10px 28px rgba(31, 21, 18, 0.07);
+    }
+    .page-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .milk-note {
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 16, 16, 0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #574842;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .milk-note strong { color: #C81010; }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #7A6B65;
+      padding-bottom: 24px;
+    }
+    .footer a { color: #1F1512; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn-back" href="../../perfil.html?id=193">← Volver</a>
+    <img class="brand-logo" src="assets/logo-wide.png" alt="Tasty Scape">
+    <a class="btn-order-link" href="./">Pedir →</a>
+  </header>
+
+  <main class="pages">
+    <div class="milk-note">
+      <strong>Opciones de leche:</strong> Entera, Deslactosada o <strong>Leche de avena (+$15)</strong>.
+    </div>
+    <div class="page-card">
+      <img src="assets/menu-1.jpg" alt="Menú Tasty Scape - Página 1">
+    </div>
+    <div class="page-card">
+      <img src="assets/menu-2.jpg" alt="Menú Tasty Scape - Página 2">
+    </div>
+  </main>
+
+  <footer class="footer">
+    Menú digital por <a href="https://clienteo.online/" target="_blank" rel="noopener">Clienteo</a>
+  </footer>
+</body>
+</html>
