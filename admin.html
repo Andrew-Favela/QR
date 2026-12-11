@@ -458,10 +458,13 @@
       <!-- Resultado listo para copiar al NFC -->
       <section class="result-card" id="resultCard">
         <div class="result-title" id="resultTitle">✅ ¡QR activado en llega.online!</div>
+        <label style="margin-bottom:4px;">Link para grabar en el NFC (dinámico):</label>
+        <div class="url-box" id="resultLlegaUrl"></div>
+        <button class="btn-copy" id="btnCopyLlega" type="button">📋 Copiar link llega.online (para NFC)</button>
+        <label style="margin:10px 0 4px;">Link directo de reseña Google:</label>
         <div class="url-box" id="resultReviewUrl"></div>
-        <button class="btn-copy" id="btnCopyReview" type="button">📋 Copiar link de reseña (para NFC)</button>
         <div class="result-actions">
-          <button class="btn-outline" id="btnCopyLlega" type="button">📋 Copiar llega.online</button>
+          <button class="btn-outline" id="btnCopyReview" type="button">📋 Copiar reseña</button>
           <a class="btn-outline" id="btnTestReview" href="#" target="_blank" rel="noopener">🔗 Probar reseña</a>
         </div>
       </section>
@@ -773,6 +776,7 @@
         lastResult = data;
 
         $('resultTitle').textContent = `✅ QR #${data.id} activado${data.name ? ' — ' + data.name : ''}`;
+        $('resultLlegaUrl').textContent = data.qrUrl;
         $('resultReviewUrl').textContent = data.url;
         $('btnTestReview').href = /^https?:\/\//i.test(data.url) ? data.url : '#';
         $('resultCard').classList.add('show');
