@@ -27,9 +27,7 @@
       const id = (parametros.get('id') || '').trim();
 
       if (!id) {
-        document.addEventListener('DOMContentLoaded', function () {
-          document.body.innerHTML = '<div class="msg"><h2>Código no válido</h2></div>';
-        });
+        window.location.replace('https://clienteo.online/');
         return;
       }
 
