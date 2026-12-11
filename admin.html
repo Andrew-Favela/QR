@@ -447,6 +447,14 @@
           <input type="text" id="clientName" placeholder="Se detecta solo si lo dejas vacío">
         </div>
 
+        <div class="field">
+          <label for="nfcPassword">Contraseña del chip NFC (privada, opcional)</label>
+          <div class="input-row">
+            <input type="text" id="nfcPassword" autocomplete="off" placeholder="Ej. clave de NFC Tools">
+            <button class="btn-secondary" id="btnGenPass" type="button">🎲 Generar</button>
+          </div>
+        </div>
+
         <div class="alert warn" id="overwriteWarn"></div>
         <div class="alert error" id="formError"></div>
 
@@ -466,6 +474,10 @@
         <div class="result-actions">
           <button class="btn-outline" id="btnCopyReview" type="button">📋 Copiar reseña</button>
           <a class="btn-outline" id="btnTestReview" href="#" target="_blank" rel="noopener">🔗 Probar reseña</a>
+        </div>
+        <div id="resultNfcPassWrap" class="hidden" style="margin-top:10px;">
+          <label style="margin-bottom:4px;">Contraseña del NFC (guardada en privado):</label>
+          <button class="btn-outline" id="btnCopyNfcPass" type="button" style="width:100%;">🔑 Copiar contraseña NFC</button>
         </div>
       </section>
 
@@ -602,7 +614,13 @@
       const entries = Object.entries(currentLinks)
         .map(([id, val]) => {
           const obj = typeof val === 'string' ? { url: val, name: '' } : val;
-          return { id, url: obj.url || '', name: obj.name || `QR #${id}`, updatedAt: obj.updatedAt || '' };
+          return {
+            id,
+            url: obj.url || '',
+            name: obj.name || `QR #${id}`,
+            nfcPassword: obj.nfcPassword || '',
+            updatedAt: obj.updatedAt || ''
+          };
         })
         .sort((a, b) => Number(b.id) - Number(a.id));
 
@@ -629,8 +647,9 @@
           </div>
           <div class="list-url"></div>
           <div class="list-actions">
-            <button class="mini-btn" data-act="copy-url" type="button">📋 Link</button>
             <button class="mini-btn" data-act="copy-qr" type="button">📋 llega.online</button>
+            <button class="mini-btn" data-act="copy-url" type="button">📋 Reseña</button>
+            ${item.nfcPassword ? '<button class="mini-btn" data-act="copy-pass" type="button">🔑 Clave NFC</button>' : ''}
             <button class="mini-btn" data-act="edit" type="button">✏️ Editar</button>
           </div>
         `;
@@ -638,10 +657,15 @@
         el.querySelector('.list-url').textContent = item.url;
         el.querySelector('[data-act="copy-url"]').onclick = () => copyText(item.url, '¡Link copiado!');
         el.querySelector('[data-act="copy-qr"]').onclick = () => copyText(`https://llega.online/?id=${item.id}`, '¡Link llega.online copiado!');
+        const passBtn = el.querySelector('[data-act="copy-pass"]');
+        if (passBtn) {
+          passBtn.onclick = () => copyText(item.nfcPassword, '¡Contraseña NFC copiada!');
+        }
         el.querySelector('[data-act="edit"]').onclick = () => {
           $('qrId').value = item.id;
           $('mapsUrl').value = item.url;
           $('clientName').value = item.name === `QR #${item.id}` ? '' : item.name;
+          $('nfcPassword').value = item.nfcPassword || '';
           $('convertToReview').checked = /maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|maps\.google\.com/i.test(item.url);
           checkOverwrite();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -714,6 +738,16 @@
       showToast('Sesión cerrada');
     };
 
+    $('btnGenPass').onclick = () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+      const arr = new Uint8Array(8);
+      crypto.getRandomValues(arr);
+      let pass = '';
+      for (let i = 0; i < arr.length; i++) pass += chars[arr[i] % chars.length];
+      $('nfcPassword').value = pass;
+      copyText(pass, '¡Clave generada y copiada!');
+    };
+
     $('btnPaste').onclick = async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -744,6 +778,7 @@
       const id = $('qrId').value.trim();
       const rawUrl = $('mapsUrl').value.trim();
       const name = $('clientName').value.trim();
+      const nfcPassword = $('nfcPassword').value.trim();
       const convertToReview = $('convertToReview').checked;
       const err = $('formError');
       err.classList.remove('show');
@@ -769,6 +804,7 @@
           id,
           inputUrl: rawUrl,
           name,
+          nfcPassword,
           convertToReview
         });
 
@@ -779,6 +815,7 @@
         $('resultLlegaUrl').textContent = data.qrUrl;
         $('resultReviewUrl').textContent = data.url;
         $('btnTestReview').href = /^https?:\/\//i.test(data.url) ? data.url : '#';
+        $('resultNfcPassWrap').classList.toggle('hidden', !data.nfcPassword);
         $('resultCard').classList.add('show');
 
         renderQuickPills();
@@ -788,6 +825,7 @@
         // Limpiar campos para el siguiente cliente
         $('mapsUrl').value = '';
         $('clientName').value = '';
+        $('nfcPassword').value = '';
         showToast('¡QR activado! Listo para copiar');
       } catch (e) {
         err.textContent = e.message;
@@ -804,6 +842,10 @@
 
     $('btnCopyLlega').onclick = () => {
       if (lastResult) copyText(lastResult.qrUrl, '¡Link llega.online copiado!');
+    };
+
+    $('btnCopyNfcPass').onclick = () => {
+      if (lastResult && lastResult.nfcPassword) copyText(lastResult.nfcPassword, '¡Contraseña NFC copiada!');
     };
 
     $('btnRefresh').onclick = async () => {

@@ -49,13 +49,14 @@ function doPost(e) {
 
     if (action === 'list') {
       const gh = readLinksFromGitHub(props);
-      return jsonResponse({ ok: true, links: gh.links });
+      return jsonResponse({ ok: true, links: attachPrivateNfcPasswords(gh.links, props) });
     }
 
     if (action === 'save') {
       const qrId = String(body.id || '').trim();
       const inputUrl = String(body.inputUrl || '').trim();
       const customName = String(body.name || '').trim().slice(0, 120);
+      const nfcPassword = String(body.nfcPassword || '').trim().slice(0, 64);
       const convertToReview = body.convertToReview !== false;
 
       if (!qrId || !/^\d{1,6}$/.test(qrId) || Number(qrId) < 1) {
@@ -104,6 +105,12 @@ function doPost(e) {
         const commitMsg = 'Activar QR #' + qrId + (finalName ? ' - ' + finalName : '');
         writeLinksToGitHub(props, links, gh.sha, commitMsg);
 
+        // Guardar contraseña del NFC SOLO en Propiedades privadas de Apps Script (NUNCA en GitHub/links.json)
+        if (nfcPassword) {
+          props.setProperty('NFC_PASS_' + qrId, nfcPassword);
+        }
+        const savedNfcPassword = props.getProperty('NFC_PASS_' + qrId) || '';
+
         return jsonResponse({
           ok: true,
           id: qrId,
@@ -111,7 +118,8 @@ function doPost(e) {
           qrUrl: 'https://llega.online/?id=' + qrId,
           name: finalName,
           placeId: placeId,
-          links: links
+          nfcPassword: savedNfcPassword,
+          links: attachPrivateNfcPasswords(links, props)
         });
       } finally {
         lock.releaseLock();
@@ -122,6 +130,19 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse({ ok: false, error: err && err.message ? err.message : String(err) });
   }
+}
+
+function attachPrivateNfcPasswords(links, props) {
+  const allProps = props.getProperties();
+  const merged = {};
+  Object.keys(links || {}).forEach(function (id) {
+    const val = links[id];
+    const entry = typeof val === 'string' ? { url: val, name: '' } : Object.assign({}, val);
+    const pass = allProps['NFC_PASS_' + id];
+    if (pass) entry.nfcPassword = pass;
+    merged[id] = entry;
+  });
+  return merged;
 }
 
 function timingSafeEqual(a, b) {
