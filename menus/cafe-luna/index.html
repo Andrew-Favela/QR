@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6F0">
+  <title>Pedir en Línea | Café Luna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE2;
+      --ink: #1F1815;
+      --muted: #6E6259;
+      --brand: #2C5E4F;
+      --brand-dark: #20463B;
+      --accent: #C96F43;
+      --border: rgba(31, 24, 21, 0.09);
+      --shadow: 0 10px 28px rgba(31, 24, 21, 0.07);
+      --whatsapp: #25D366;
+      --whatsapp-ink: #052e16;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: 120px;
+    }
+
+    /* Editorial Hero Banner */
+    .hero {
+      position: relative;
+      height: 220px;
+      background:
+        linear-gradient(180deg, rgba(20, 15, 12, 0.25) 0%, rgba(20, 15, 12, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      color: #fff;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(44, 94, 79, 0.92);
+      color: #ECFDF5;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .hero-bottom h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 30px;
+      line-height: 1.08;
+      margin: 0 0 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-bottom p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Barista Featured Horizontal Strip */
+    .section-block {
+      padding: 18px 16px 4px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .section-heading {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 21px;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .featured-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 16px 10px;
+      scrollbar-width: none;
+    }
+    .featured-scroll::-webkit-scrollbar { display: none; }
+
+    .featured-card {
+      flex: 0 0 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .featured-card:active { transform: scale(0.98); }
+
+    .featured-img-wrap {
+      position: relative;
+      height: 124px;
+      background: var(--surface-soft);
+    }
+    .featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge-float {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: rgba(31, 24, 21, 0.82);
+      color: #FFF7ED;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .featured-body {
+      padding: 11px 12px 12px;
+    }
+    .featured-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .featured-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .mini-plus {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sticky Category Nav */
+    .cat-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Menu Product List */
+    .menu-list {
+      padding: 6px 16px 0;
+    }
+
+    .cat-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 11px;
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .prod-card:active { transform: scale(0.99); }
+
+    .prod-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+    }
+
+    .prod-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prod-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(201, 111, 67, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      width: fit-content;
+    }
+
+    .prod-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .prod-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.38;
+      margin: 0 0 8px;
+    }
+
+    .prod-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-add {
+      border: 1px solid rgba(44, 94, 79, 0.25);
+      background: rgba(44, 94, 79, 0.10);
+      color: var(--brand);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add.in-cart {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Floating Cart Bar — ONLY visible when cart has >= 1 item */
+    .cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 480px;
+      z-index: 60;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 36px rgba(31, 24, 21, 0.35);
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cart-pill {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* Modals / Bottom Sheets */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 15, 12, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px max(22px, env(safe-area-inset-bottom));
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-head h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .btn-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-hero-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .opt-group { margin-bottom: 14px; }
+    .opt-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .opt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .opt-pill {
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-pill.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 14px;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 9px;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 64px; }
+    .field input:focus, .field textarea:focus { border-color: var(--brand); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--whatsapp);
+      color: var(--whatsapp-ink);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cart-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .cart-card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .cart-card-opts {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .cart-note-in {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+    .cart-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-rm {
+      background: none;
+      border: none;
+      color: #DC2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(44, 94, 79, 0.10);
+      border: 1px solid rgba(44, 94, 79, 0.25);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .total-box strong { font-size: 19px; color: var(--brand); }
+
+    .transfer-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--brand);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .err-box {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer {
+      text-align: center;
+      padding: 26px 16px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <a class="btn-back" href="../../perfil.html?demo=cafeteria">← Volver</a>
+        <span class="status-pill"><span class="status-dot"></span> Abierto · 10–15 min</span>
+      </div>
+      <div class="hero-bottom">
+        <h1>Café Luna</h1>
+        <p>Tostado de especialidad, panadería artesanal y desayunos recién hechos</p>
+      </div>
+    </header>
+
+    <section class="section-block">
+      <p class="section-kicker">Selección del Barista</p>
+      <h2 class="section-heading">Los favoritos de hoy</h2>
+    </section>
+    <div id="featuredScroll" class="featured-scroll"></div>
+
+    <nav id="catNav" class="cat-nav"></nav>
+    <main id="menuList" class="menu-list"></main>
+
+    <footer class="footer">
+      Menú interactivo por <a href="https://clienteo.online/" target="_blank" rel="noopener">Clienteo</a>
+    </footer>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE CARRITO (SOLO APARECE SI HAY PRODUCTOS) -->
+  <button type="button" id="cartBar" class="cart-bar hidden">
+    <span style="display:inline-flex;align-items:center;gap:9px;">
+      <span class="cart-pill" id="cartBarCount">0</span>
+      <span>Ver carrito / Pedir</span>
+    </span>
+    <span id="cartBarTotal">$0</span>
+  </button>
+
+  <!-- MODAL: PERSONALIZAR PRODUCTO + COMENTARIOS -->
+  <div id="prodModal" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="pmName">Producto</h3>
+        <button type="button" class="btn-close" id="pmClose">×</button>
+      </div>
+      <img id="pmImg" class="modal-hero-img" src="" alt="">
+      <p id="pmDesc" style="margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45;"></p>
+
+      <div id="pmTempWrap" class="opt-group hidden">
+        <span class="opt-label">Preparación</span>
+        <div class="opt-pills" id="pmTempPills"></div>
+      </div>
+
+      <div id="pmMilkWrap" class="opt-group hidden">
+        <span class="opt-label">Tipo de leche</span>
+        <div class="opt-pills" id="pmMilkPills"></div>
+      </div>
+
+      <div class="qty-row">
+        <span id="pmPrice" class="price-tag" style="font-size:20px;">$0</span>
+        <div class="qty-ctrl">
+          <button type="button" class="qty-btn" id="pmMinus">−</button>
+          <span id="pmQty" style="min-width:24px;text-align:center;font-weight:800;">1</span>
+          <button type="button" class="qty-btn" id="pmPlus">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pmNote">Comentarios para este producto (opcional)</label>
+        <textarea id="pmNote" placeholder="Ej. Poco hielo, sin azúcar, bien caliente, extra canela..."></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="pmAddBtn">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CARRITO Y ENVÍO A WHATSAPP -->
+  <div id="cartModal" class="backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>Tu Pedido</h3>
+        <button type="button" class="btn-close" id="cmClose">×</button>
+      </div>
+
+      <div id="cmItems"></div>
+
+      <div class="total-box">
+        <span>Total estimado</span>
+        <strong id="cmTotal">$0</strong>
+      </div>
+
+      <div class="field">
+        <label for="cName">Tu nombre *</label>
+        <input type="text" id="cName" placeholder="Ej. Mariana López" autocomplete="name">
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">¿Cómo recibirás tu pedido? *</span>
+        <div class="opt-pills" id="cModePills">
+          <button type="button" class="opt-pill active" data-mode="dinein">🍽️ En mesa</button>
+          <button type="button" class="opt-pill" data-mode="pickup">🛍️ Para recoger</button>
+          <button type="button" class="opt-pill" data-mode="delivery">🛵 A domicilio</button>
+        </div>
+      </div>
+
+      <div class="field" id="fTable">
+        <label for="cTable">Número de mesa *</label>
+        <input type="text" id="cTable" placeholder="Ej. Mesa 3 / Terraza">
+      </div>
+
+      <div class="field hidden" id="fPickup">
+        <label for="cPickup">¿En cuánto tiempo pasas? (opcional)</label>
+        <input type="text" id="cPickup" placeholder="Ej. En 15 minutos">
+      </div>
+
+      <div class="field hidden" id="fAddress">
+        <label for="cAddress">Dirección y referencias *</label>
+        <textarea id="cAddress" placeholder="Calle, número, colonia y referencias"></textarea>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Método de pago *</span>
+        <div class="opt-pills" id="cPayPills">
+          <button type="button" class="opt-pill active" data-pay="Efectivo">💵 Efectivo</button>
+          <button type="button" class="opt-pill" data-pay="Transferencia">🏦 Transferencia</button>
+          <button type="button" class="opt-pill" data-pay="Tarjeta">💳 Tarjeta</button>
+        </div>
+      </div>
+
+      <div class="field" id="fCash">
+        <label for="cCash">¿Con cuánto pagas? (opcional)</label>
+        <input type="text" id="cCash" placeholder="Ej. Billete de $200">
+      </div>
+
+      <div id="fTransfer" class="transfer-box hidden">
+        <div style="margin-bottom:6px;"><strong>Santander (CLABE):</strong> 0145 8060 5123 9876 54<br><span style="color:var(--muted);">Titular: Ana Sofía Morales</span></div>
+        <button type="button" id="btnCopyClabe" class="btn-add in-cart" style="padding:6px 11px;">Copiar CLABE</button>
+      </div>
+
+      <div class="field">
+        <label for="cNotes">Notas generales (opcional)</label>
+        <textarea id="cNotes" placeholder="Ej. Servilletas extra, bolsa de papel..."></textarea>
+      </div>
+
+      <div id="cmErr" class="err-box hidden"></div>
+
+      <button type="button" class="btn-wa" id="btnSendWa">
+        <span>Enviar pedido por WhatsApp →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Agregado al carrito ✓</div>
+
+  <script>
+    (function () {
+      const STORE = {
+        name: 'Café Luna',
+        whatsapp: '528112345678',
+        clabe: '014580605123987654'
+      };
+
+      const PRODUCTS = [
+        {
+          id: 'iced-vainilla',
+          category: 'Bebidas Frías',
+          name: 'Iced Latte Vainilla Artesanal',
+          description: 'Doble shot de espresso de Chiapas sobre hielo cristalino, leche cremosa y jarabe natural de vainilla.',
+          price: 78,
+          badge: 'Más pedido',
+          featured: true,
+          tempOptions: ['En las rocas', 'Caliente'],
+          milkOptions: ['Entera', 'Deslactosada', 'Almendra (+$12)', 'Avena (+$12)'],
+          image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'matcha-ceremonial',
+          category: 'Bebidas Frías',
+          name: 'Matcha Latte Ceremonial',
+          description: 'Té verde japonés grado ceremonial batido a mano, cremoso y ligeramente endulzado.',
+          price: 88,
+          badge: 'Favorito',
+          featured: true,
+          tempOptions: ['En las rocas', 'Caliente'],
+          milkOptions: ['Entera', 'Deslactosada', 'Almendra (+$12)', 'Avena (+$12)'],
+          image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'flat-white',
+          category: 'Café Caliente',
+          name: 'Flat White de Especialidad',
+          description: 'Espresso doble aterciopelado con microespuma fina. Notas a cacao y avellana tostada.',
+          price: 68,
+          badge: '',
+          featured: false,
+          milkOptions: ['Entera', 'Deslactosada', 'Almendra (+$12)', 'Avena (+$12)'],
+          image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'croissant-almendra',
+          category: 'Panadería',
+          name: 'Croissant de Almendra Tostada',
+          description: 'Hojaldre francés de mantequilla relleno de frangipane y láminas crujientes de almendra.',
+          price: 72,
+          badge: 'Recién horneado',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'rol-canela',
+          category: 'Panadería',
+          name: 'Rol de Canela con Glaseado',
+          description: 'Brioche suave recién salido del horno con glaseado cremoso de queso crema y vainilla.',
+          price: 69,
+          badge: '',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'avocado-toast',
+          category: 'Desayunos',
+          name: 'Avocado Toast en Masa Madre',
+          description: 'Pan campesino tostado, aguacate machacado con limón, huevo pochado, jitomate cherry y ajonjolí.',
+          price: 135,
+          badge: 'Recomendado',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 'panini-pavo',
+          category: 'Desayunos',
+          name: 'Panini de Pavo y Queso Gouda',
+          description: 'En pan ciabatta crujiente con pechuga de pavo, gouda derretido, espinaca baby y aderezo chipotle.',
+          price: 128,
+          badge: '',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80'
+        }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      let activeCat = 'Todos';
+      let cart = [];
+      let currentProd = null;
+      let currentQty = 1;
+      let currentTemp = '';
+      let currentMilk = '';
+      let deliveryMode = 'dinein';
+      let payMethod = 'Efectivo';
+
+      function money(n) {
+        return '$' + (Number(n) || 0).toLocaleString('es-MX');
+      }
+
+      function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 2000);
+      }
+
+      function extraCost(milk) {
+        return /\+\$12/.test(milk || '') ? 12 : 0;
+      }
+
+      function renderFeatured() {
+        const wrap = $('featuredScroll');
+        wrap.innerHTML = '';
+        PRODUCTS.filter(p => p.featured).forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'featured-card';
+          card.onclick = () => openModal(p);
+          card.innerHTML = `
+            <div class="featured-img-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              ${p.badge ? `<span class="badge-float">${p.badge}</span>` : ''}
+            </div>
+            <div class="featured-body">
+              <div class="featured-title">${p.name}</div>
+              <div class="featured-foot">
+                <span class="price-tag">${money(p.price)}</span>
+                <button type="button" class="mini-plus">+</button>
+              </div>
+            </div>
+          `;
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderCats() {
+        const cats = ['Todos', ...new Set(PRODUCTS.map(p => p.category))];
+        const nav = $('catNav');
+        nav.innerHTML = '';
+        cats.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cat-btn' + (c === activeCat ? ' active' : '');
+          b.textContent = c;
+          b.onclick = () => { activeCat = c; renderCats(); renderMenu(); };
+          nav.appendChild(b);
+        });
+      }
+
+      function renderMenu() {
+        const list = $('menuList');
+        list.innerHTML = '';
+        const grouped = {};
+        PRODUCTS.forEach((p) => {
+          if (activeCat !== 'Todos' && p.category !== activeCat) return;
+          if (!grouped[p.category]) grouped[p.category] = [];
+          grouped[p.category].push(p);
+        });
+
+        Object.keys(grouped).forEach((cat) => {
+          const h = document.createElement('h3');
+          h.className = 'cat-title';
+          h.textContent = cat;
+          list.appendChild(h);
+
+          grouped[cat].forEach((p) => {
+            const qty = cart.filter(c => c.id === p.id).reduce((s, c) => s + c.qty, 0);
+            const card = document.createElement('div');
+            card.className = 'prod-card';
+            card.onclick = () => openModal(p);
+            card.innerHTML = `
+              <img class="prod-thumb" src="${p.image}" alt="${p.name}" loading="lazy">
+              <div class="prod-info">
+                <div>
+                  ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+                  <div class="prod-name">${p.name}</div>
+                  <div class="prod-desc">${p.description}</div>
+                </div>
+                <div class="prod-bottom">
+                  <span class="price-tag">${money(p.price)}</span>
+                  <button type="button" class="btn-add ${qty > 0 ? 'in-cart' : ''}">${qty > 0 ? `+ Agregar (${qty})` : '+ Agregar'}</button>
+                </div>
+              </div>
+            `;
+            list.appendChild(card);
+          });
+        });
+      }
+
+      function openModal(p) {
+        currentProd = p;
+        currentQty = 1;
+        currentTemp = p.tempOptions ? p.tempOptions[0] : '';
+        currentMilk = p.milkOptions ? p.milkOptions[0] : '';
+
+        $('pmName').textContent = p.name;
+        $('pmImg').src = p.image;
+        $('pmDesc').textContent = p.description;
+        $('pmQty').textContent = '1';
+        $('pmNote').value = '';
+
+        const renderOptPills = (wrapId, pillsId, opts, currentVal, onSelect) => {
+          const wrap = $(wrapId);
+          const pills = $(pillsId);
+          pills.innerHTML = '';
+          if (!opts || !opts.length) {
+            wrap.classList.add('hidden');
+            return;
+          }
+          wrap.classList.remove('hidden');
+          opts.forEach((o) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-pill' + (o === currentVal ? ' active' : '');
+            b.textContent = o;
+            b.onclick = () => {
+              onSelect(o);
+              pills.querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+              updateModalPrice();
+            };
+            pills.appendChild(b);
+          });
+        };
+
+        renderOptPills('pmTempWrap', 'pmTempPills', p.tempOptions, currentTemp, (v) => { currentTemp = v; });
+        renderOptPills('pmMilkWrap', 'pmMilkPills', p.milkOptions, currentMilk, (v) => { currentMilk = v; });
+        updateModalPrice();
+        $('prodModal').classList.remove('hidden');
+      }
+
+      function updateModalPrice() {
+        if (!currentProd) return;
+        const unit = currentProd.price + extraCost(currentMilk);
+        $('pmPrice').textContent = money(unit);
+        $('pmAddBtn').textContent = `Agregar al carrito · ${money(unit * currentQty)}`;
+      }
+
+      function updateCartBar() {
+        const count = cart.reduce((s, c) => s + c.qty, 0);
+        const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+        const bar = $('cartBar');
+        if (count > 0) {
+          $('cartBarCount').textContent = String(count);
+          $('cartBarTotal').textContent = money(total);
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+        renderMenu();
+      }
+
+      function renderCart() {
+        const wrap = $('cmItems');
+        wrap.innerHTML = '';
+        if (!cart.length) {
+          $('cartModal').classList.add('hidden');
+          updateCartBar();
+          return;
+        }
+        let total = 0;
+        cart.forEach((it, idx) => {
+          const sub = it.unitPrice * it.qty;
+          total += sub;
+          const card = document.createElement('div');
+          card.className = 'cart-card';
+          const optsText = [it.temp, it.milk].filter(Boolean).join(' · ');
+          card.innerHTML = `
+            <div class="cart-card-top">
+              <span>${it.qty}x ${it.name}</span>
+              <span style="color:var(--brand);">${money(sub)}</span>
+            </div>
+            ${optsText ? `<div class="cart-card-opts">${optsText}</div>` : ''}
+          `;
+          const noteIn = document.createElement('input');
+          noteIn.type = 'text';
+          noteIn.className = 'cart-note-in';
+          noteIn.placeholder = 'Comentario del producto...';
+          noteIn.value = it.note || '';
+          noteIn.oninput = (e) => { it.note = e.target.value; };
+          card.appendChild(noteIn);
+
+          const foot = document.createElement('div');
+          foot.className = 'cart-card-foot';
+          const ctrl = document.createElement('div');
+          ctrl.className = 'qty-ctrl';
+          ctrl.style.padding = '3px 7px';
+          ctrl.style.gap = '10px';
+          const bMin = document.createElement('button');
+          bMin.type = 'button';
+          bMin.className = 'qty-btn';
+          bMin.style.cssText = 'width:26px;height:26px;font-size:15px;';
+          bMin.textContent = '−';
+          bMin.onclick = () => {
+            if (it.qty > 1) it.qty--;
+            else cart.splice(idx, 1);
+            updateCartBar();
+            renderCart();
+          };
+          const qTxt = document.createElement('span');
+          qTxt.style.fontWeight = '800';
+          qTxt.textContent = String(it.qty);
+          const bPlu = document.createElement('button');
+          bPlu.type = 'button';
+          bPlu.className = 'qty-btn';
+          bPlu.style.cssText = 'width:26px;height:26px;font-size:15px;';
+          bPlu.textContent = '+';
+          bPlu.onclick = () => { it.qty++; updateCartBar(); renderCart(); };
+          ctrl.append(bMin, qTxt, bPlu);
+
+          const bRm = document.createElement('button');
+          bRm.type = 'button';
+          bRm.className = 'btn-rm';
+          bRm.textContent = 'Quitar';
+          bRm.onclick = () => { cart.splice(idx, 1); updateCartBar(); renderCart(); };
+
+          foot.append(ctrl, bRm);
+          card.appendChild(foot);
+          wrap.appendChild(card);
+        });
+        $('cmTotal').textContent = money(total);
+      }
+
+      // Events
+      $('pmClose').onclick = () => $('prodModal').classList.add('hidden');
+      $('prodModal').onclick = (e) => { if (e.target === $('prodModal')) $('prodModal').classList.add('hidden'); };
+      $('pmMinus').onclick = () => { if (currentQty > 1) { currentQty--; $('pmQty').textContent = String(currentQty); updateModalPrice(); } };
+      $('pmPlus').onclick = () => { currentQty++; $('pmQty').textContent = String(currentQty); updateModalPrice(); };
+
+      $('pmAddBtn').onclick = () => {
+        if (!currentProd) return;
+        const unitPrice = currentProd.price + extraCost(currentMilk);
+        const note = $('pmNote').value.trim();
+        const same = cart.find(c => c.id === currentProd.id && c.temp === currentTemp && c.milk === currentMilk && c.note === note);
+        if (same) same.qty += currentQty;
+        else cart.push({ id: currentProd.id, name: currentProd.name, unitPrice, qty: currentQty, temp: currentTemp, milk: currentMilk, note });
+        $('prodModal').classList.add('hidden');
+        updateCartBar();
+        toast('Agregado al carrito ✓');
+      };
+
+      $('cartBar').onclick = () => { $('cmErr').classList.add('hidden'); renderCart(); $('cartModal').classList.remove('hidden'); };
+      $('cmClose').onclick = () => $('cartModal').classList.add('hidden');
+      $('cartModal').onclick = (e) => { if (e.target === $('cartModal')) $('cartModal').classList.add('hidden'); };
+
+      $('cModePills').querySelectorAll('.opt-pill').forEach((b) => {
+        b.onclick = () => {
+          deliveryMode = b.dataset.mode;
+          $('cModePills').querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+          $('fTable').classList.toggle('hidden', deliveryMode !== 'dinein');
+          $('fPickup').classList.toggle('hidden', deliveryMode !== 'pickup');
+          $('fAddress').classList.toggle('hidden', deliveryMode !== 'delivery');
+        };
+      });
+
+      $('cPayPills').querySelectorAll('.opt-pill').forEach((b) => {
+        b.onclick = () => {
+          payMethod = b.dataset.pay;
+          $('cPayPills').querySelectorAll('.opt-pill').forEach(el => el.classList.toggle('active', el === b));
+          $('fCash').classList.toggle('hidden', payMethod !== 'Efectivo');
+          $('fTransfer').classList.toggle('hidden', payMethod !== 'Transferencia');
+        };
+      });
+
+      $('btnCopyClabe').onclick = async () => {
+        try { await navigator.clipboard.writeText(STORE.clabe); } catch {}
+        toast('¡CLABE copiada! ✓');
+      };
+
+      $('btnSendWa').onclick = () => {
+        const err = $('cmErr');
+        err.classList.add('hidden');
+        const name = $('cName').value.trim();
+        const table = $('cTable').value.trim();
+        const pickup = $('cPickup').value.trim();
+        const address = $('cAddress').value.trim();
+        const cash = $('cCash').value.trim();
+        const notes = $('cNotes').value.trim();
+
+        if (!name) { err.textContent = 'Escribe tu nombre para tomar el pedido.'; err.classList.remove('hidden'); return; }
+        if (deliveryMode === 'dinein' && !table) { err.textContent = 'Indica tu número de mesa.'; err.classList.remove('hidden'); return; }
+        if (deliveryMode === 'delivery' && !address) { err.textContent = 'Escribe tu dirección de entrega.'; err.classList.remove('hidden'); return; }
+
+        const modeName = { dinein: 'En mesa', pickup: 'Para recoger', delivery: 'A domicilio' }[deliveryMode];
+        const lines = [
+          `☕ *NUEVO PEDIDO — ${STORE.name}*`,
+          '',
+          `👤 *Cliente:* ${name}`,
+          `📦 *Modalidad:* ${modeName}`
+        ];
+        if (deliveryMode === 'dinein') lines.push(`🪑 *Mesa:* ${table}`);
+        if (deliveryMode === 'pickup' && pickup) lines.push(`⏰ *Pasa en:* ${pickup}`);
+        if (deliveryMode === 'delivery') lines.push(`📍 *Dirección:* ${address}`);
+        lines.push('', '🛒 *Productos:*');
+
+        let total = 0;
+        cart.forEach((it) => {
+          const sub = it.unitPrice * it.qty;
+          total += sub;
+          const opts = [it.temp, it.milk].filter(Boolean).join(', ');
+          lines.push(`• ${it.qty}x ${it.name}${opts ? ` (${opts})` : ''} — ${money(sub)}`);
+          if (it.note) lines.push(`   ↳ _Nota: ${it.note}_`);
+        });
+
+        lines.push('', `💰 *Total estimado:* ${money(total)}`);
+        lines.push(`💳 *Pago:* ${payMethod}`);
+        if (payMethod === 'Efectivo' && cash) lines.push(`💵 *Paga con:* ${cash}`);
+        if (notes) lines.push(`📝 *Notas:* ${notes}`);
+
+        window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+      };
+
+      renderFeatured();
+      renderCats();
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

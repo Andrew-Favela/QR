@@ -36,6 +36,10 @@
         if (!res.ok) throw new Error('No se pudo cargar links.json');
         const enlaces = await res.json();
         const entry = enlaces[id];
+        if (entry && typeof entry === 'object' && entry.type === 'profile') {
+          window.location.replace('perfil.html?id=' + encodeURIComponent(id));
+          return;
+        }
         const destino = typeof entry === 'string' ? entry : (entry && entry.url ? entry.url : '');
 
         if (destino && /^https?:\/\//i.test(destino.trim())) {

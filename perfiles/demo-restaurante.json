@@ -1,0 +1,89 @@
+{
+  "name": "Tacos & Grill El Patrón",
+  "category": "Taquería & Parrilla",
+  "description": "Cortes al carbón, tacos de arrachera y salsas artesanales. Abiertos todos los días de 1:00 pm a 11:30 pm.",
+  "theme": "dark",
+  "brandColor": "#f59e0b",
+  "logoUrl": "",
+  "mapsUrl": "https://maps.google.com/?q=Monterrey+Nuevo+Leon",
+  "whatsapp": "528112345678",
+  "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJaRYS4HGVYoYR1jek0EWtkXE",
+  "staticMenuLabel": "Ver Menú",
+  "staticMenuUrl": "https://clienteo.online/",
+  "bankAccounts": [
+    {
+      "bank": "BBVA México",
+      "type": "CLABE",
+      "holder": "Tacos y Grill El Patrón SA",
+      "number": "0125 8001 5492 8374 12"
+    },
+    {
+      "bank": "Nu México",
+      "type": "Tarjeta",
+      "holder": "Carlos Ramírez",
+      "number": "5389 4512 9087 3341"
+    }
+  ],
+  "receiptWhatsapp": "528112345678",
+  "receiptMessage": "Hola Tacos & Grill El Patrón, te envío mi comprobante de transferencia.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/",
+    "tiktok": "https://tiktok.com/"
+  },
+  "wifi": {
+    "ssid": "ElPatron_Clientes",
+    "password": "tacosalcarbon2026"
+  },
+  "orderMenu": {
+    "enabled": true,
+    "label": "Pedir en Línea",
+    "currency": "$",
+    "whatsapp": "528112345678",
+    "deliveryModes": ["dinein", "pickup", "delivery"],
+    "items": [
+      {
+        "id": "taco-arrachera",
+        "category": "Tacos",
+        "name": "Orden de Tacos de Arrachera (4 pzs)",
+        "description": "Tortilla recién hecha, arrachera marinada al carbón, cebolla asada y limones.",
+        "price": 145
+      },
+      {
+        "id": "taco-trompo",
+        "category": "Tacos",
+        "name": "Orden de Tacos al Pastor / Trompo (5 pzs)",
+        "description": "Con piña asada, cilantro y cebolla.",
+        "price": 115
+      },
+      {
+        "id": "pirata-especial",
+        "category": "Especialidades",
+        "name": "Pirata Especial con Queso",
+        "description": "Tortilla de harina grande con doble queso asadero, arrachera y aguacate.",
+        "price": 135
+      },
+      {
+        "id": "papa-asada",
+        "category": "Especialidades",
+        "name": "Papa Asada Preparada",
+        "description": "Mantequilla, queso cheddar, crema, tocino y carne asada.",
+        "price": 125
+      },
+      {
+        "id": "agua-horchata",
+        "category": "Bebidas",
+        "name": "Agua Fresca de Horchata 1 Litro",
+        "description": "Hecha en casa con canela natural.",
+        "price": 55
+      },
+      {
+        "id": "refresco",
+        "category": "Bebidas",
+        "name": "Refresco 355 ml",
+        "description": "Indica tu sabor en los comentarios (Coca-Cola, Sprite, Manzanita).",
+        "price": 35
+      }
+    ]
+  }
+}

@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a" id="metaThemeColor">
+  <title>Cargando... | llega.online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #32A287;
+      --brand-rgb: 50, 162, 135;
+      --brand-ink: #ffffff;
+      --bg: #0b1120;
+      --bg-accent: radial-gradient(circle at 50% 0%, rgba(var(--brand-rgb), 0.22), transparent 55%);
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --whatsapp: #25D366;
+      --whatsapp-ink: #052e16;
+      --gold: #f59e0b;
+    }
+
+    body[data-theme="light"] {
+      --bg: #f4f6f9;
+      --bg-accent: radial-gradient(circle at 50% 0%, rgba(var(--brand-rgb), 0.14), transparent 50%);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #64748b;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
+    body[data-theme="modern"] {
+      --bg: #0d0f1a;
+      --bg-accent:
+        radial-gradient(circle at 15% 10%, rgba(var(--brand-rgb), 0.34), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.22), transparent 45%);
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-2: rgba(255, 255, 255, 0.10);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Loading & Error states */
+    .state-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      gap: 12px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .preview-banner {
+      background: rgba(var(--brand-rgb), 0.18);
+      border: 1px solid rgba(var(--brand-rgb), 0.45);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* 1. Identity Header */
+    .hero {
+      text-align: center;
+      padding: 12px 6px 20px;
+    }
+
+    .logo-wrap {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--brand), rgba(var(--brand-rgb), 0.65));
+      padding: 3px;
+      box-shadow: 0 10px 28px rgba(var(--brand-rgb), 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: var(--brand);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .biz-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .biz-category {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: rgba(var(--brand-rgb), 0.14);
+      border: 1px solid rgba(var(--brand-rgb), 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .biz-desc {
+      margin: 0 auto 14px;
+      max-width: 380px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .map-pill:active { transform: scale(0.97); }
+    .map-pill svg { width: 16px; height: 16px; color: var(--brand); flex-shrink: 0; }
+
+    /* Cards & Sections */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(var(--brand-rgb), 0.15);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon svg { width: 17px; height: 17px; }
+
+    /* Menu Action Buttons (Separate Static Menu + Interactive Order) */
+    .menu-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .menu-actions.two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cta-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 14px;
+      border-radius: 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.15s, opacity 0.15s;
+      text-align: center;
+    }
+
+    .cta-card-btn:active { transform: scale(0.98); }
+    .cta-card-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .cta-static-menu {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .cta-order-online {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(var(--brand-rgb), 0.34);
+    }
+
+    /* 2. Transfers Module */
+    .bank-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .bank-card:last-of-type { margin-bottom: 0; }
+
+    .bank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bank-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .bank-type {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--brand);
+      background: rgba(var(--brand-rgb), 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .bank-holder {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .bank-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px 9px 12px;
+    }
+
+    .bank-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .btn-copy-inline {
+      flex-shrink: 0;
+      background: var(--brand);
+      color: var(--brand-ink);
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .btn-copy-inline:active { transform: scale(0.95); }
+    .btn-copy-inline.copied { background: #10b981; color: #052e16; }
+
+    .btn-wa-receipt {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: var(--whatsapp-ink);
+      border: none;
+      border-radius: 13px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .btn-wa-receipt:active { transform: scale(0.98); }
+    .btn-wa-receipt svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+    /* 3. Google Reviews Card */
+    .review-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(var(--brand-rgb), 0.10));
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stars-row {
+      display: inline-flex;
+      gap: 4px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .review-card h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .review-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 13px;
+    }
+
+    .btn-review {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #f59e0b;
+      color: #1c1917;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+
+    .btn-review:active { transform: scale(0.98); }
+
+    /* 4. Socials & Wi-Fi */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.14s, border-color 0.15s;
+    }
+
+    .social-btn:active { transform: scale(0.97); }
+    .social-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .social-btn.full-span { grid-column: 1 / -1; }
+
+    .wifi-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wifi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .wifi-label { font-size: 11.5px; color: var(--muted); display: block; }
+    .wifi-val { font-size: 14px; font-weight: 700; word-break: break-all; }
+
+    /* 5. Footer */
+    .footer {
+      margin-top: auto;
+      padding: 20px 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      opacity: 0.85;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 1px;
+    }
+
+    /* ====================================================================== */
+    /* INTERACTIVE ORDERING VIEW (PEDIR EN LÍNEA)                             */
+    /* ====================================================================== */
+    .order-view {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      background-image: var(--bg-accent);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-back {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .order-topbar-info { flex: 1; min-width: 0; }
+    .order-topbar-info h2 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .order-topbar-info span { font-size: 12px; color: var(--muted); }
+
+    .order-body {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 14px 120px;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: transparent;
+    }
+
+    .cat-heading {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 16px 0 10px;
+      padding-left: 2px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .product-img {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-2);
+    }
+
+    .product-info { flex: 1; min-width: 0; }
+    .product-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+    .product-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .product-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .btn-add-prod {
+      background: rgba(var(--brand-rgb), 0.16);
+      color: var(--brand);
+      border: 1px solid rgba(var(--brand-rgb), 0.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add-prod.has-items {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: transparent;
+    }
+
+    /* Floating Cart Bar — ONLY visible when cart has >= 1 item */
+    .floating-cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      z-index: 80;
+      background: var(--brand);
+      color: var(--brand-ink);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .cart-count-badge {
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Bottom Sheet / Modal (Add Item & Cart Checkout) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 18px 16px max(22px, env(safe-area-inset-bottom));
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .btn-close-sheet {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: none;
+      background: var(--brand);
+      color: var(--brand-ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .form-field { margin-bottom: 12px; }
+    .form-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-field textarea { resize: vertical; min-height: 68px; }
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--brand); }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-pill {
+      flex: 1;
+      min-width: 95px;
+      padding: 10px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .choice-pill.active {
+      background: rgba(var(--brand-rgb), 0.18);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .cart-item-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-name { font-weight: 700; font-size: 14px; }
+    .cart-item-sub { font-weight: 800; font-size: 14px; color: var(--brand); white-space: nowrap; }
+
+    .cart-item-note-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      margin: 6px 0 8px;
+      font-family: inherit;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-remove-item {
+      background: transparent;
+      border: none;
+      color: #f87171;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .cart-total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(var(--brand-rgb), 0.12);
+      border: 1px solid rgba(var(--brand-rgb), 0.28);
+      margin: 12px 0 16px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .cart-total-box strong { font-size: 19px; color: var(--brand); }
+
+    .btn-submit-primary {
+      width: 100%;
+      background: var(--brand);
+      color: var(--brand-ink);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit-wa {
+      width: 100%;
+      background: var(--whatsapp);
+      color: var(--whatsapp-ink);
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .transfer-quick-hint {
+      background: var(--surface-2);
+      border: 1px dashed rgba(var(--brand-rgb), 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .form-error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    /* Static image menu viewer */
+    .static-menu-viewer img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <div id="stateLoading" class="state-screen">
+      <div class="spinner"></div>
+      <p style="color:var(--muted);margin:0;font-size:14px;">Cargando negocio...</p>
+    </div>
+
+    <div id="stateError" class="state-screen hidden">
+      <h2 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;">Página no disponible</h2>
+      <p id="errorText" style="color:var(--muted);margin:0;font-size:14px;max-width:300px;">Este código todavía no tiene una Mini-Web configurada.</p>
+      <a href="https://clienteo.online/" class="map-pill" style="margin-top:8px;">Conocer Clienteo →</a>
+    </div>
+
+    <main id="profileMain" class="hidden">
+      <div id="previewBanner" class="preview-banner hidden">👁 Vista previa (cambios aún no publicados)</div>
+
+      <!-- 1. Encabezado con identidad -->
+      <section class="hero">
+        <div class="logo-wrap">
+          <div class="logo-inner" id="bizLogoInner"></div>
+        </div>
+        <h1 class="biz-name" id="bizName"></h1>
+        <div id="bizCategory" class="biz-category hidden"></div>
+        <p id="bizDesc" class="biz-desc hidden"></p>
+        <a id="btnMaps" class="map-pill hidden" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Cómo llegar (Google Maps)</span>
+        </a>
+      </section>
+
+      <!-- Botones de Menú separados: Ver Menú (estático) y Pedir en Línea (interactivo) -->
+      <section id="menuActionsSection" class="menu-actions hidden">
+        <a id="btnStaticMenu" class="cta-card-btn cta-static-menu hidden" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="btnStaticMenuLabel">Ver Menú</span>
+        </a>
+        <button id="btnOrderOnline" type="button" class="cta-card-btn cta-order-online hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="btnOrderOnlineLabel">Pedir en Línea</span>
+        </button>
+      </section>
+
+      <!-- 2. Módulo estrella de Transferencias -->
+      <section id="transfersSection" class="section-card hidden">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span class="section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            Datos para Transferencia
+          </h2>
+        </div>
+        <div id="bankAccountsList"></div>
+        <a id="btnSendReceipt" class="btn-wa-receipt hidden" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.08.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          <span>Enviar comprobante por WhatsApp</span>
+        </a>
+      </section>
+
+      <!-- 3. Módulo de Reseñas de Google -->
+      <section id="reviewsSection" class="review-card hidden">
+        <div class="stars-row" aria-hidden="true">★★★★★</div>
+        <h3>¿Te gustó nuestro servicio?</h3>
+        <p>Tu opinión en Google nos ayuda muchísimo a seguir creciendo.</p>
+        <a id="btnReview" class="btn-review" href="#" target="_blank" rel="noopener">
+          ⭐ Califícanos en Google
+        </a>
+      </section>
+
+      <!-- 4. Redes sociales -->
+      <section id="socialsSection" class="section-card hidden">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span class="section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </span>
+            Síguenos y Contáctanos
+          </h2>
+        </div>
+        <div id="socialGrid" class="social-grid"></div>
+      </section>
+
+      <!-- Wi-Fi del local (opcional) -->
+      <section id="wifiSection" class="section-card hidden">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span class="section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </span>
+            Wi-Fi del local
+          </h2>
+        </div>
+        <div class="wifi-box">
+          <div class="wifi-row">
+            <div>
+              <span class="wifi-label">Red Wi-Fi</span>
+              <span class="wifi-val" id="wifiSsid"></span>
+            </div>
+          </div>
+          <div class="wifi-row" id="wifiPassRow">
+            <div>
+              <span class="wifi-label">Contraseña</span>
+              <span class="wifi-val" id="wifiPass"></span>
+            </div>
+            <button type="button" class="btn-copy-inline" id="btnCopyWifi">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Firma discreta -->
+      <footer class="footer">
+        Placa digital por <a href="https://clienteo.online/" target="_blank" rel="noopener">Clienteo</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- VISTA INTERACTIVA: PEDIR EN LÍNEA -->
+  <div id="orderView" class="order-view hidden" role="dialog" aria-modal="true" aria-label="Pedir en línea">
+    <div class="order-topbar">
+      <button type="button" class="btn-back" id="btnCloseOrder" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="order-topbar-info">
+        <h2 id="orderHeaderTitle">Pedir en Línea</h2>
+        <span id="orderHeaderSub">Elige tus productos y envía tu pedido por WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="order-body">
+      <div id="orderCatPills" class="cat-pills"></div>
+      <div id="orderCatalog"></div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE CARRITO (SOLO APARECE SI HAY PRODUCTOS EN EL CARRITO) -->
+  <button type="button" id="floatingCartBar" class="floating-cart-bar hidden">
+    <span style="display:inline-flex;align-items:center;gap:8px;">
+      <span class="cart-count-badge" id="floatingCartCount">0</span>
+      <span>Ver carrito / Pedir</span>
+    </span>
+    <span id="floatingCartTotal">$0</span>
+  </button>
+
+  <!-- MODAL: AGREGAR PRODUCTO + COMENTARIO -->
+  <div id="itemModal" class="modal-backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="itemModalName">Producto</h3>
+        <button type="button" class="btn-close-sheet" id="btnCloseItemModal" aria-label="Cerrar">×</button>
+      </div>
+      <p id="itemModalDesc" style="margin:0 0 10px;font-size:13.5px;color:var(--muted);"></p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span id="itemModalPrice" style="font-size:18px;font-weight:800;color:var(--brand);font-family:'Plus Jakarta Sans',sans-serif;">$0</span>
+        <div class="qty-control">
+          <button type="button" class="qty-btn" id="btnItemMinus">−</button>
+          <span class="qty-val" id="itemModalQty">1</span>
+          <button type="button" class="qty-btn" id="btnItemPlus">+</button>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="itemModalNote">Comentarios para este producto (opcional)</label>
+        <textarea id="itemModalNote" placeholder="Ej. Sin cebolla, salsa aparte, bien cocido..."></textarea>
+      </div>
+      <button type="button" class="btn-submit-primary" id="btnConfirmAddItem">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CARRITO Y ENVÍO POR WHATSAPP -->
+  <div id="cartModal" class="modal-backdrop hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>Tu Pedido</h3>
+        <button type="button" class="btn-close-sheet" id="btnCloseCartModal" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div class="cart-total-box">
+        <span>Total estimado</span>
+        <strong id="cartModalTotal">$0</strong>
+      </div>
+
+      <div class="form-field">
+        <label for="orderCustomerName">Tu nombre *</label>
+        <input type="text" id="orderCustomerName" placeholder="Ej. Carlos Pérez" autocomplete="name">
+      </div>
+
+      <div class="form-field" id="deliveryModesWrap">
+        <label>¿Cómo recibirás tu pedido? *</label>
+        <div class="choice-pills" id="deliveryModePills"></div>
+      </div>
+
+      <div class="form-field hidden" id="fieldTableNumber">
+        <label for="orderTableNumber">Número de mesa *</label>
+        <input type="text" id="orderTableNumber" placeholder="Ej. Mesa 4">
+      </div>
+
+      <div class="form-field hidden" id="fieldPickupTime">
+        <label for="orderPickupTime">¿En cuánto tiempo pasas? (opcional)</label>
+        <input type="text" id="orderPickupTime" placeholder="Ej. En 20 minutos / A las 7:00 pm">
+      </div>
+
+      <div class="form-field hidden" id="fieldDeliveryAddress">
+        <label for="orderDeliveryAddress">Dirección de entrega y referencias *</label>
+        <textarea id="orderDeliveryAddress" placeholder="Calle, número, colonia y referencias"></textarea>
+      </div>
+
+      <div class="form-field hidden" id="fieldCustomerPhone">
+        <label for="orderCustomerPhone">Teléfono de contacto (opcional)</label>
+        <input type="tel" id="orderCustomerPhone" placeholder="Ej. 81 1234 5678" autocomplete="tel">
+      </div>
+
+      <div class="form-field">
+        <label>Método de pago *</label>
+        <div class="choice-pills" id="paymentMethodPills">
+          <button type="button" class="choice-pill active" data-pay="Efectivo">💵 Efectivo</button>
+          <button type="button" class="choice-pill" data-pay="Transferencia">🏦 Transferencia</button>
+          <button type="button" class="choice-pill" data-pay="Tarjeta">💳 Tarjeta</button>
+        </div>
+      </div>
+
+      <div class="form-field" id="fieldCashChange">
+        <label for="orderCashChange">¿Con cuánto pagas? (opcional, para llevar cambio)</label>
+        <input type="text" id="orderCashChange" placeholder="Ej. Billete de $500 / Pago exacto">
+      </div>
+
+      <div id="cartTransferHint" class="transfer-quick-hint hidden"></div>
+
+      <div class="form-field">
+        <label for="orderGeneralNotes">Notas generales del pedido (opcional)</label>
+        <textarea id="orderGeneralNotes" placeholder="Ej. Cubiertos desechables, servilletas extra..."></textarea>
+      </div>
+
+      <div id="cartFormError" class="form-error hidden"></div>
+
+      <button type="button" class="btn-submit-wa" id="btnSendOrderWa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.08.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+        <span>Enviar pedido por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: VISOR DE IMAGEN PARA MENÚ ESTÁTICO (si el menú estático es imagen) -->
+  <div id="staticMenuModal" class="modal-backdrop hidden">
+    <div class="sheet static-menu-viewer">
+      <div class="sheet-head">
+        <h3>Menú</h3>
+        <button type="button" class="btn-close-sheet" id="btnCloseStaticMenu" aria-label="Cerrar">×</button>
+      </div>
+      <img id="staticMenuImg" src="" alt="Menú del negocio">
+    </div>
+  </div>
+
+  <div class="toast" id="toast">¡Copiado! ✓</div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      let profile = null;
+      let cart = []; // { uid, productId, name, price, qty, note }
+      let activeCategory = 'ALL';
+      let pendingProduct = null;
+      let pendingQty = 1;
+      let selectedDeliveryMode = '';
+      let selectedPaymentMethod = 'Efectivo';
+
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg || '¡Copiado! ✓';
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      async function copyText(text, btn) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('¡Copiado! ✓');
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = '¡Copiado! ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove('copied');
+          }, 1800);
+        }
+      }
+
+      function isSafeUrl(url) {
+        return typeof url === 'string' && (/^https?:\/\//i.test(url.trim()) || /^menus\/[a-z0-9/_.-]+$/i.test(url.trim()));
+      }
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== 'string') return false;
+        const s = src.trim();
+        return /^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s);
+      }
+
+      function cleanPhone(raw) {
+        return String(raw || '').replace(/\D/g, '');
+      }
+
+      function buildWaLink(phoneRaw, message) {
+        const digits = cleanPhone(phoneRaw);
+        if (!digits) return '';
+        const text = message ? '?text=' + encodeURIComponent(message) : '';
+        return 'https://wa.me/' + digits + text;
+      }
+
+      function formatMoney(amount, currency) {
+        const n = Number(amount) || 0;
+        const sym = currency || '$';
+        return sym + n.toLocaleString('es-MX', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+      }
+
+      function hexToRgb(hex) {
+        const clean = String(hex || '').replace('#', '').trim();
+        if (!/^[0-9a-f]{6}$/i.test(clean)) return { r: 50, g: 162, b: 135 };
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function applyTheme(p) {
+        const theme = ['dark', 'light', 'modern'].includes(p.theme) ? p.theme : 'dark';
+        document.body.setAttribute('data-theme', theme);
+
+        const hex = /^#[0-9a-f]{6}$/i.test(String(p.brandColor || '').trim()) ? p.brandColor.trim() : '#32A287';
+        const { r, g, b } = hexToRgb(hex);
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const ink = luminance > 0.62 ? '#0f172a' : '#ffffff';
+
+        const root = document.documentElement;
+        root.style.setProperty('--brand', hex);
+        root.style.setProperty('--brand-rgb', `${r}, ${g}, ${b}`);
+        root.style.setProperty('--brand-ink', ink);
+
+        const metaTheme = $('metaThemeColor');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#f4f6f9' : '#0b1120');
+        }
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'N').trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return String(name || 'N').slice(0, 2).toUpperCase();
+      }
+
+      function renderProfile(p) {
+        profile = p;
+        applyTheme(p);
+        document.title = (p.name ? p.name + ' | ' : '') + 'llega.online';
+
+        // 1. Encabezado con identidad
+        const logoInner = $('bizLogoInner');
+        logoInner.innerHTML = '';
+        if (isSafeImageSrc(p.logoUrl)) {
+          const img = document.createElement('img');
+          img.src = p.logoUrl.trim();
+          img.alt = p.name || 'Logo';
+          img.onerror = () => { logoInner.textContent = getInitials(p.name); };
+          logoInner.appendChild(img);
+        } else {
+          logoInner.textContent = getInitials(p.name);
+        }
+
+        $('bizName').textContent = p.name || 'Negocio';
+
+        if (p.category && p.category.trim()) {
+          $('bizCategory').textContent = p.category.trim();
+          $('bizCategory').classList.remove('hidden');
+        }
+
+        if (p.description && p.description.trim()) {
+          $('bizDesc').textContent = p.description.trim();
+          $('bizDesc').classList.remove('hidden');
+        }
+
+        if (isSafeUrl(p.mapsUrl)) {
+          $('btnMaps').href = p.mapsUrl.trim();
+          $('btnMaps').classList.remove('hidden');
+        }
+
+        // Botones de Menú separados (solo aparecen los que estén configurados)
+        const hasStaticMenu = isSafeUrl(p.staticMenuUrl) || isSafeImageSrc(p.staticMenuUrl);
+        const hasCustomOrderUrl = isSafeUrl(p.orderMenuUrl);
+        const orderItems = (p.orderMenu && Array.isArray(p.orderMenu.items)) ? p.orderMenu.items.filter(it => it && it.name) : [];
+        const hasBuiltInOrderMenu = Boolean(p.orderMenu && p.orderMenu.enabled && orderItems.length > 0 && cleanPhone(p.orderMenu.whatsapp || p.whatsapp));
+        const hasOrderMenu = hasCustomOrderUrl || hasBuiltInOrderMenu;
+
+        if (hasStaticMenu || hasOrderMenu) {
+          $('menuActionsSection').classList.remove('hidden');
+          if (hasStaticMenu && hasOrderMenu) {
+            $('menuActionsSection').classList.add('two-cols');
+          }
+          if (hasStaticMenu) {
+            const btnStatic = $('btnStaticMenu');
+            const staticUrl = p.staticMenuUrl.trim();
+            if (p.staticMenuLabel && p.staticMenuLabel.trim()) {
+              $('btnStaticMenuLabel').textContent = p.staticMenuLabel.trim();
+            }
+            const isImg = /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(staticUrl) || /^data:image\//i.test(staticUrl);
+            if (isImg) {
+              btnStatic.href = '#';
+              btnStatic.removeAttribute('target');
+              btnStatic.addEventListener('click', (e) => {
+                e.preventDefault();
+                $('staticMenuImg').src = staticUrl;
+                $('staticMenuModal').classList.remove('hidden');
+              });
+            } else {
+              btnStatic.href = staticUrl;
+            }
+            btnStatic.classList.remove('hidden');
+          }
+          if (hasOrderMenu) {
+            const customLabel = (p.orderMenuLabel && p.orderMenuLabel.trim()) || (p.orderMenu && p.orderMenu.label && p.orderMenu.label.trim());
+            if (customLabel) {
+              $('btnOrderOnlineLabel').textContent = customLabel;
+            }
+            $('btnOrderOnline').classList.remove('hidden');
+            if (hasCustomOrderUrl) {
+              $('btnOrderOnline').onclick = () => {
+                window.location.href = p.orderMenuUrl.trim();
+              };
+            } else {
+              setupOrderMenu(orderItems);
+            }
+          }
+        }
+
+        // 2. Módulo estrella de Transferencias (solo si hay al menos 1 cuenta válida)
+        const accounts = Array.isArray(p.bankAccounts)
+          ? p.bankAccounts.filter(a => a && a.number && String(a.number).trim())
+          : [];
+
+        if (accounts.length > 0) {
+          const list = $('bankAccountsList');
+          list.innerHTML = '';
+          accounts.forEach((acc) => {
+            const card = document.createElement('div');
+            card.className = 'bank-card';
+
+            const top = document.createElement('div');
+            top.className = 'bank-top';
+            const bankName = document.createElement('span');
+            bankName.className = 'bank-name';
+            bankName.textContent = acc.bank || 'Transferencia';
+            top.appendChild(bankName);
+
+            if (acc.type) {
+              const badge = document.createElement('span');
+              badge.className = 'bank-type';
+              badge.textContent = acc.type;
+              top.appendChild(badge);
+            }
+            card.appendChild(top);
+
+            if (acc.holder && acc.holder.trim()) {
+              const holder = document.createElement('div');
+              holder.className = 'bank-holder';
+              holder.textContent = 'Titular: ' + acc.holder.trim();
+              card.appendChild(holder);
+            }
+
+            const numRow = document.createElement('div');
+            numRow.className = 'bank-number-row';
+            const numText = document.createElement('span');
+            numText.className = 'bank-number';
+            const cleanNum = String(acc.number).trim();
+            numText.textContent = cleanNum;
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn-copy-inline';
+            copyBtn.textContent = 'Copiar';
+            copyBtn.addEventListener('click', () => copyText(cleanNum.replace(/\s+/g, ''), copyBtn));
+
+            numRow.appendChild(numText);
+            numRow.appendChild(copyBtn);
+            card.appendChild(numRow);
+            list.appendChild(card);
+          });
+
+          const receiptPhone = p.receiptWhatsapp || p.whatsapp;
+          if (cleanPhone(receiptPhone)) {
+            const msg = p.receiptMessage || `Hola ${p.name || ''}, te comparto mi comprobante de transferencia.`.trim();
+            $('btnSendReceipt').href = buildWaLink(receiptPhone, msg);
+            $('btnSendReceipt').classList.remove('hidden');
+          }
+
+          $('transfersSection').classList.remove('hidden');
+        }
+
+        // 3. Módulo de Reseñas de Google (solo si está configurado)
+        if (isSafeUrl(p.reviewUrl)) {
+          $('btnReview').href = p.reviewUrl.trim();
+          $('reviewsSection').classList.remove('hidden');
+        }
+
+        // 4. Redes sociales (solo aparecen las configuradas)
+        const socials = p.socials || {};
+        const socialDefs = [
+          {
+            key: 'whatsapp',
+            label: 'WhatsApp',
+            url: cleanPhone(p.whatsapp || socials.whatsapp) ? buildWaLink(p.whatsapp || socials.whatsapp, `Hola ${p.name || ''}, me gustaría más información.`.trim()) : '',
+            color: '#25D366',
+            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.08.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>'
+          },
+          {
+            key: 'instagram',
+            label: 'Instagram',
+            url: isSafeUrl(socials.instagram) ? socials.instagram.trim() : '',
+            color: '#E1306C',
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>'
+          },
+          {
+            key: 'facebook',
+            label: 'Facebook',
+            url: isSafeUrl(socials.facebook) ? socials.facebook.trim() : '',
+            color: '#1877F2',
+            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>'
+          },
+          {
+            key: 'tiktok',
+            label: 'TikTok',
+            url: isSafeUrl(socials.tiktok) ? socials.tiktok.trim() : '',
+            color: '#25F4EE',
+            icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>'
+          },
+          {
+            key: 'website',
+            label: 'Sitio Web',
+            url: isSafeUrl(socials.website) ? socials.website.trim() : '',
+            color: 'var(--brand)',
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+          }
+        ].filter(s => Boolean(s.url));
+
+        if (socialDefs.length > 0) {
+          const grid = $('socialGrid');
+          grid.innerHTML = '';
+          socialDefs.forEach((s, idx) => {
+            const a = document.createElement('a');
+            a.className = 'social-btn' + (socialDefs.length % 2 === 1 && idx === socialDefs.length - 1 ? ' full-span' : '');
+            a.href = s.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.innerHTML = `<span style="color:${s.color};display:inline-flex;">${s.icon}</span><span></span>`;
+            a.querySelector('span:last-child').textContent = s.label;
+            grid.appendChild(a);
+          });
+          $('socialsSection').classList.remove('hidden');
+        }
+
+        // Wi-Fi del local (solo si se configuró nombre de red)
+        if (p.wifi && p.wifi.ssid && p.wifi.ssid.trim()) {
+          $('wifiSsid').textContent = p.wifi.ssid.trim();
+          const pass = (p.wifi.password || '').trim();
+          if (pass) {
+            $('wifiPass').textContent = pass;
+            $('btnCopyWifi').onclick = () => copyText(pass, $('btnCopyWifi'));
+          } else {
+            $('wifiPassRow').classList.add('hidden');
+          }
+          $('wifiSection').classList.remove('hidden');
+        }
+
+        $('stateLoading').classList.add('hidden');
+        $('profileMain').classList.remove('hidden');
+      }
+
+      // ======================================================================
+      // MENÚ INTERACTIVO: PEDIR EN LÍNEA + CARRITO + WHATSAPP
+      // ======================================================================
+      function setupOrderMenu(items) {
+        const categories = ['ALL'];
+        items.forEach((it) => {
+          const c = (it.category || 'Menú').trim();
+          if (!categories.includes(c)) categories.push(c);
+        });
+
+        $('orderHeaderTitle').textContent = (profile.name || 'Pedir en Línea');
+
+        const renderPills = () => {
+          const wrap = $('orderCatPills');
+          wrap.innerHTML = '';
+          if (categories.length <= 2) {
+            wrap.classList.add('hidden');
+            return;
+          }
+          wrap.classList.remove('hidden');
+          categories.forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-pill' + (activeCategory === cat ? ' active' : '');
+            btn.textContent = cat === 'ALL' ? 'Todos' : cat;
+            btn.onclick = () => {
+              activeCategory = cat;
+              renderPills();
+              renderCatalog();
+            };
+            wrap.appendChild(btn);
+          });
+        };
+
+        const renderCatalog = () => {
+          const container = $('orderCatalog');
+          container.innerHTML = '';
+          const currency = (profile.orderMenu && profile.orderMenu.currency) || '$';
+
+          const grouped = {};
+          items.forEach((it, idx) => {
+            const cat = (it.category || 'Menú').trim();
+            if (activeCategory !== 'ALL' && cat !== activeCategory) return;
+            if (!grouped[cat]) grouped[cat] = [];
+            grouped[cat].push({ ...it, _id: it.id || ('item_' + idx) });
+          });
+
+          Object.keys(grouped).forEach((catName) => {
+            const h = document.createElement('h3');
+            h.className = 'cat-heading';
+            h.textContent = catName;
+            container.appendChild(h);
+
+            grouped[catName].forEach((prod) => {
+              const card = document.createElement('div');
+              card.className = 'product-card';
+
+              if (isSafeImageSrc(prod.image)) {
+                const img = document.createElement('img');
+                img.className = 'product-img';
+                img.src = prod.image.trim();
+                img.alt = prod.name;
+                card.appendChild(img);
+              }
+
+              const info = document.createElement('div');
+              info.className = 'product-info';
+
+              const nameEl = document.createElement('div');
+              nameEl.className = 'product-name';
+              nameEl.textContent = prod.name;
+              info.appendChild(nameEl);
+
+              if (prod.description && prod.description.trim()) {
+                const descEl = document.createElement('div');
+                descEl.className = 'product-desc';
+                descEl.textContent = prod.description.trim();
+                info.appendChild(descEl);
+              }
+
+              const bottom = document.createElement('div');
+              bottom.className = 'product-bottom';
+
+              const priceEl = document.createElement('span');
+              priceEl.className = 'product-price';
+              priceEl.textContent = formatMoney(prod.price, currency);
+
+              const inCartQty = cart
+                .filter(c => c.productId === prod._id)
+                .reduce((acc, c) => acc + c.qty, 0);
+
+              const addBtn = document.createElement('button');
+              addBtn.type = 'button';
+              addBtn.className = 'btn-add-prod' + (inCartQty > 0 ? ' has-items' : '');
+              addBtn.textContent = inCartQty > 0 ? `+ Agregar (${inCartQty})` : '+ Agregar';
+              addBtn.onclick = () => openItemModal(prod);
+
+              bottom.appendChild(priceEl);
+              bottom.appendChild(addBtn);
+              info.appendChild(bottom);
+              card.appendChild(info);
+              container.appendChild(card);
+            });
+          });
+        };
+
+        window.__renderOrderCatalog = renderCatalog;
+        renderPills();
+        renderCatalog();
+
+        // Modalidades de entrega configuradas por el negocio
+        const configuredModes = (profile.orderMenu && Array.isArray(profile.orderMenu.deliveryModes) && profile.orderMenu.deliveryModes.length > 0)
+          ? profile.orderMenu.deliveryModes
+          : ['pickup', 'dinein', 'delivery'];
+
+        const modeLabels = {
+          dinein: '🍽️ En mesa',
+          pickup: '🛍️ Recoger',
+          delivery: '🛵 A domicilio'
+        };
+
+        const pillsWrap = $('deliveryModePills');
+        pillsWrap.innerHTML = '';
+        selectedDeliveryMode = configuredModes[0];
+        configuredModes.forEach((m) => {
+          if (!modeLabels[m]) return;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-pill' + (m === selectedDeliveryMode ? ' active' : '');
+          b.dataset.mode = m;
+          b.textContent = modeLabels[m];
+          b.onclick = () => {
+            selectedDeliveryMode = m;
+            pillsWrap.querySelectorAll('.choice-pill').forEach(el => el.classList.toggle('active', el.dataset.mode === m));
+            updateDeliveryFields();
+          };
+          pillsWrap.appendChild(b);
+        });
+        updateDeliveryFields();
+      }
+
+      function updateDeliveryFields() {
+        $('fieldTableNumber').classList.toggle('hidden', selectedDeliveryMode !== 'dinein');
+        $('fieldPickupTime').classList.toggle('hidden', selectedDeliveryMode !== 'pickup');
+        $('fieldDeliveryAddress').classList.toggle('hidden', selectedDeliveryMode !== 'delivery');
+        $('fieldCustomerPhone').classList.toggle('hidden', selectedDeliveryMode !== 'delivery');
+      }
+
+      function updatePaymentFields() {
+        $('fieldCashChange').classList.toggle('hidden', selectedPaymentMethod !== 'Efectivo');
+        const hint = $('cartTransferHint');
+        const accounts = (profile && Array.isArray(profile.bankAccounts)) ? profile.bankAccounts.filter(a => a && a.number) : [];
+        if (selectedPaymentMethod === 'Transferencia' && accounts.length > 0) {
+          const first = accounts[0];
+          hint.innerHTML = '';
+          const txt = document.createElement('div');
+          txt.style.marginBottom = '6px';
+          txt.textContent = `Cuenta para transferir (${first.bank || 'Banco'}): ${first.number}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-copy-inline';
+          btn.textContent = 'Copiar CLABE / Cuenta';
+          btn.onclick = () => copyText(String(first.number).replace(/\s+/g, ''), btn);
+          hint.appendChild(txt);
+          hint.appendChild(btn);
+          hint.classList.remove('hidden');
+        } else {
+          hint.classList.add('hidden');
+        }
+      }
+
+      function openItemModal(prod) {
+        pendingProduct = prod;
+        pendingQty = 1;
+        const currency = (profile.orderMenu && profile.orderMenu.currency) || '$';
+        $('itemModalName').textContent = prod.name;
+        $('itemModalDesc').textContent = prod.description || '';
+        $('itemModalDesc').classList.toggle('hidden', !(prod.description && prod.description.trim()));
+        $('itemModalPrice').textContent = formatMoney(prod.price, currency);
+        $('itemModalQty').textContent = '1';
+        $('itemModalNote').value = '';
+        updateConfirmAddText();
+        $('itemModal').classList.remove('hidden');
+      }
+
+      function updateConfirmAddText() {
+        if (!pendingProduct) return;
+        const currency = (profile.orderMenu && profile.orderMenu.currency) || '$';
+        const sub = (Number(pendingProduct.price) || 0) * pendingQty;
+        $('btnConfirmAddItem').textContent = `Agregar al carrito · ${formatMoney(sub, currency)}`;
+      }
+
+      function updateFloatingCart() {
+        const totalQty = cart.reduce((acc, c) => acc + c.qty, 0);
+        const totalPrice = cart.reduce((acc, c) => acc + (Number(c.price) || 0) * c.qty, 0);
+        const currency = (profile && profile.orderMenu && profile.orderMenu.currency) || '$';
+
+        const bar = $('floatingCartBar');
+        // SOLO aparece cuando hay productos en el carrito
+        if (totalQty > 0) {
+          $('floatingCartCount').textContent = String(totalQty);
+          $('floatingCartTotal').textContent = formatMoney(totalPrice, currency);
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+        if (typeof window.__renderOrderCatalog === 'function') {
+          window.__renderOrderCatalog();
+        }
+      }
+
+      function renderCartModal() {
+        const wrap = $('cartItemsContainer');
+        wrap.innerHTML = '';
+        const currency = (profile && profile.orderMenu && profile.orderMenu.currency) || '$';
+
+        if (cart.length === 0) {
+          $('cartModal').classList.add('hidden');
+          updateFloatingCart();
+          return;
+        }
+
+        let total = 0;
+        cart.forEach((item, idx) => {
+          const sub = (Number(item.price) || 0) * item.qty;
+          total += sub;
+
+          const row = document.createElement('div');
+          row.className = 'cart-item-row';
+
+          const top = document.createElement('div');
+          top.className = 'cart-item-top';
+          const name = document.createElement('div');
+          name.className = 'cart-item-name';
+          name.textContent = `${item.qty}x ${item.name}`;
+          const price = document.createElement('div');
+          price.className = 'cart-item-sub';
+          price.textContent = formatMoney(sub, currency);
+          top.appendChild(name);
+          top.appendChild(price);
+          row.appendChild(top);
+
+          const noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.className = 'cart-item-note-input';
+          noteInput.placeholder = 'Agregar comentario (ej. sin cebolla)...';
+          noteInput.value = item.note || '';
+          noteInput.addEventListener('input', (e) => { item.note = e.target.value; });
+          row.appendChild(noteInput);
+
+          const actions = document.createElement('div');
+          actions.className = 'cart-item-actions';
+
+          const qtyBox = document.createElement('div');
+          qtyBox.className = 'qty-control';
+          qtyBox.style.padding = '3px 7px';
+          qtyBox.style.gap = '10px';
+
+          const btnMinus = document.createElement('button');
+          btnMinus.type = 'button';
+          btnMinus.className = 'qty-btn';
+          btnMinus.style.width = '26px';
+          btnMinus.style.height = '26px';
+          btnMinus.style.fontSize = '15px';
+          btnMinus.textContent = '−';
+          btnMinus.onclick = () => {
+            if (item.qty > 1) item.qty -= 1;
+            else cart.splice(idx, 1);
+            updateFloatingCart();
+            renderCartModal();
+          };
+
+          const qtyVal = document.createElement('span');
+          qtyVal.className = 'qty-val';
+          qtyVal.style.fontSize = '14px';
+          qtyVal.textContent = String(item.qty);
+
+          const btnPlus = document.createElement('button');
+          btnPlus.type = 'button';
+          btnPlus.className = 'qty-btn';
+          btnPlus.style.width = '26px';
+          btnPlus.style.height = '26px';
+          btnPlus.style.fontSize = '15px';
+          btnPlus.textContent = '+';
+          btnPlus.onclick = () => {
+            item.qty += 1;
+            updateFloatingCart();
+            renderCartModal();
+          };
+
+          qtyBox.appendChild(btnMinus);
+          qtyBox.appendChild(qtyVal);
+          qtyBox.appendChild(btnPlus);
+
+          const btnRemove = document.createElement('button');
+          btnRemove.type = 'button';
+          btnRemove.className = 'btn-remove-item';
+          btnRemove.textContent = 'Quitar';
+          btnRemove.onclick = () => {
+            cart.splice(idx, 1);
+            updateFloatingCart();
+            renderCartModal();
+          };
+
+          actions.appendChild(qtyBox);
+          actions.appendChild(btnRemove);
+          row.appendChild(actions);
+          wrap.appendChild(row);
+        });
+
+        $('cartModalTotal').textContent = formatMoney(total, currency);
+        updatePaymentFields();
+      }
+
+      function sendOrderToWhatsApp() {
+        const err = $('cartFormError');
+        err.classList.add('hidden');
+
+        if (cart.length === 0) return;
+
+        const customerName = $('orderCustomerName').value.trim();
+        const tableNum = $('orderTableNumber').value.trim();
+        const pickupTime = $('orderPickupTime').value.trim();
+        const address = $('orderDeliveryAddress').value.trim();
+        const phone = $('orderCustomerPhone').value.trim();
+        const cashChange = $('orderCashChange').value.trim();
+        const notes = $('orderGeneralNotes').value.trim();
+
+        if (!customerName) {
+          err.textContent = 'Por favor escribe tu nombre para tomar el pedido.';
+          err.classList.remove('hidden');
+          $('orderCustomerName').focus();
+          return;
+        }
+        if (selectedDeliveryMode === 'dinein' && !tableNum) {
+          err.textContent = 'Por favor indica tu número de mesa.';
+          err.classList.remove('hidden');
+          $('orderTableNumber').focus();
+          return;
+        }
+        if (selectedDeliveryMode === 'delivery' && !address) {
+          err.textContent = 'Por favor escribe tu dirección de entrega.';
+          err.classList.remove('hidden');
+          $('orderDeliveryAddress').focus();
+          return;
+        }
+
+        const currency = (profile.orderMenu && profile.orderMenu.currency) || '$';
+        const modeText = {
+          dinein: 'Comer en mesa',
+          pickup: 'Para recoger en local',
+          delivery: 'A domicilio'
+        }[selectedDeliveryMode] || 'Pedido';
+
+        const lines = [];
+        lines.push(`🛎️ *NUEVO PEDIDO — ${profile.name || 'Negocio'}*`);
+        lines.push('');
+        lines.push(`👤 *Cliente:* ${customerName}`);
+        lines.push(`📦 *Modalidad:* ${modeText}`);
+        if (selectedDeliveryMode === 'dinein') lines.push(`🪑 *Mesa:* ${tableNum}`);
+        if (selectedDeliveryMode === 'pickup' && pickupTime) lines.push(`⏰ *Pasa a recoger:* ${pickupTime}`);
+        if (selectedDeliveryMode === 'delivery') {
+          lines.push(`📍 *Dirección:* ${address}`);
+          if (phone) lines.push(`📞 *Teléfono:* ${phone}`);
+        }
+        lines.push('');
+        lines.push('🛒 *Detalle del pedido:*');
+
+        let total = 0;
+        cart.forEach((item) => {
+          const sub = (Number(item.price) || 0) * item.qty;
+          total += sub;
+          lines.push(`• ${item.qty}x ${item.name} — ${formatMoney(sub, currency)}`);
+          if (item.note && item.note.trim()) {
+            lines.push(`   ↳ _Nota: ${item.note.trim()}_`);
+          }
+        });
+
+        lines.push('');
+        lines.push(`💰 *Total estimado:* ${formatMoney(total, currency)}`);
+        lines.push(`💳 *Método de pago:* ${selectedPaymentMethod}`);
+        if (selectedPaymentMethod === 'Efectivo' && cashChange) {
+          lines.push(`💵 *Paga con:* ${cashChange}`);
+        }
+        if (notes) {
+          lines.push(`📝 *Notas generales:* ${notes}`);
+        }
+
+        const targetPhone = (profile.orderMenu && profile.orderMenu.whatsapp) || profile.whatsapp;
+        const waUrl = buildWaLink(targetPhone, lines.join('\n'));
+        if (!waUrl) {
+          err.textContent = 'Este negocio no tiene número de WhatsApp configurado para pedidos.';
+          err.classList.remove('hidden');
+          return;
+        }
+        window.open(waUrl, '_blank', 'noopener');
+      }
+
+      // Event Listeners
+      $('btnOrderOnline').onclick = () => {
+        $('orderView').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      };
+
+      $('btnCloseOrder').onclick = () => {
+        $('orderView').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+
+      $('btnItemMinus').onclick = () => {
+        if (pendingQty > 1) {
+          pendingQty -= 1;
+          $('itemModalQty').textContent = String(pendingQty);
+          updateConfirmAddText();
+        }
+      };
+
+      $('btnItemPlus').onclick = () => {
+        pendingQty += 1;
+        $('itemModalQty').textContent = String(pendingQty);
+        updateConfirmAddText();
+      };
+
+      $('btnCloseItemModal').onclick = () => $('itemModal').classList.add('hidden');
+      $('itemModal').addEventListener('click', (e) => {
+        if (e.target === $('itemModal')) $('itemModal').classList.add('hidden');
+      });
+
+      $('btnConfirmAddItem').onclick = () => {
+        if (!pendingProduct) return;
+        const note = $('itemModalNote').value.trim();
+        const existing = cart.find(c => c.productId === pendingProduct._id && (c.note || '') === note);
+        if (existing) {
+          existing.qty += pendingQty;
+        } else {
+          cart.push({
+            uid: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            productId: pendingProduct._id,
+            name: pendingProduct.name,
+            price: Number(pendingProduct.price) || 0,
+            qty: pendingQty,
+            note
+          });
+        }
+        $('itemModal').classList.add('hidden');
+        updateFloatingCart();
+        showToast('Agregado al carrito ✓');
+      };
+
+      $('floatingCartBar').onclick = () => {
+        $('cartFormError').classList.add('hidden');
+        renderCartModal();
+        $('cartModal').classList.remove('hidden');
+      };
+
+      $('btnCloseCartModal').onclick = () => $('cartModal').classList.add('hidden');
+      $('cartModal').addEventListener('click', (e) => {
+        if (e.target === $('cartModal')) $('cartModal').classList.add('hidden');
+      });
+
+      $('btnCloseStaticMenu').onclick = () => $('staticMenuModal').classList.add('hidden');
+      $('staticMenuModal').addEventListener('click', (e) => {
+        if (e.target === $('staticMenuModal')) $('staticMenuModal').classList.add('hidden');
+      });
+
+      $('paymentMethodPills').querySelectorAll('.choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPaymentMethod = btn.dataset.pay;
+          $('paymentMethodPills').querySelectorAll('.choice-pill').forEach(el => el.classList.toggle('active', el === btn));
+          updatePaymentFields();
+        });
+      });
+
+      $('btnSendOrderWa').onclick = sendOrderToWhatsApp;
+
+      // Carga inicial del perfil
+      async function boot() {
+        const params = new URLSearchParams(window.location.search);
+        const isPreview = params.get('preview') === '1';
+        const demo = (params.get('demo') || '').trim().replace(/[^a-z0-9_-]/gi, '');
+        const id = (params.get('id') || '').trim().replace(/[^0-9]/g, '');
+
+        try {
+          if (isPreview) {
+            const raw = localStorage.getItem('llega_profile_preview');
+            if (!raw) throw new Error('No hay datos de vista previa disponibles.');
+            $('previewBanner').classList.remove('hidden');
+            renderProfile(JSON.parse(raw));
+            return;
+          }
+
+          let jsonPath = '';
+          if (demo) {
+            jsonPath = `perfiles/demo-${demo}.json?t=${Date.now()}`;
+          } else if (id) {
+            jsonPath = `perfiles/${id}.json?t=${Date.now()}`;
+          } else {
+            window.location.replace('https://clienteo.online/');
+            return;
+          }
+
+          const res = await fetch(jsonPath, { cache: 'no-store' });
+          if (!res.ok) throw new Error('No encontramos la configuración de este negocio.');
+          const data = await res.json();
+          renderProfile(data);
+        } catch (err) {
+          $('stateLoading').classList.add('hidden');
+          $('errorText').textContent = err && err.message ? err.message : 'No se pudo cargar este perfil.';
+          $('stateError').classList.remove('hidden');
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

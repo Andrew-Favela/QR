@@ -16,8 +16,8 @@ const LOCKOUT_SECONDS = 900; // 15 minutos de bloqueo tras 5 intentos fallidos
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
-    if (raw.length > 10000) {
-      return jsonResponse({ ok: false, error: 'Solicitud demasiado grande.' });
+    if (raw.length > 300000) {
+      return jsonResponse({ ok: false, error: 'Solicitud demasiado grande (reduce el tamaño del logo si subiste una imagen).' });
     }
     const body = JSON.parse(raw);
     const props = PropertiesService.getScriptProperties();
@@ -118,6 +118,82 @@ function doPost(e) {
           qrUrl: 'https://llega.online/?id=' + qrId,
           name: finalName,
           placeId: placeId,
+          nfcPassword: savedNfcPassword,
+          links: attachPrivateNfcPasswords(links, props)
+        });
+      } finally {
+        lock.releaseLock();
+      }
+    }
+
+    if (action === 'get_profile') {
+      const qrId = String(body.id || '').trim();
+      if (!qrId || !/^\d{1,6}$/.test(qrId) || Number(qrId) < 1) {
+        return jsonResponse({ ok: false, error: 'Número de QR inválido.' });
+      }
+      const file = readJsonFileFromGitHub(props, 'perfiles/' + qrId + '.json');
+      return jsonResponse({ ok: true, id: qrId, profile: file.data });
+    }
+
+    if (action === 'save_profile') {
+      const qrId = String(body.id || '').trim();
+      const profile = body.profile && typeof body.profile === 'object' ? Object.assign({}, body.profile) : null;
+      const nfcPassword = String(body.nfcPassword || '').trim().slice(0, 64);
+      const convertReviewMaps = body.convertReviewMaps !== false;
+
+      if (!qrId || !/^\d{1,6}$/.test(qrId) || Number(qrId) < 1) {
+        return jsonResponse({ ok: false, error: 'El número de QR debe ser un número entero positivo.' });
+      }
+      if (!profile || !String(profile.name || '').trim()) {
+        return jsonResponse({ ok: false, error: 'El nombre del negocio es obligatorio.' });
+      }
+
+      profile.name = String(profile.name).trim().slice(0, 120);
+
+      // Si pegaron link de Google Maps en reseñas y está activo el conversor, convertirlo a link directo de reseña
+      if (profile.reviewUrl && String(profile.reviewUrl).trim() && convertReviewMaps) {
+        const rawRev = String(profile.reviewUrl).trim();
+        if (isAllowedGoogleMapsUrl(rawRev) || /^ChIJ[A-Za-z0-9_-]{15,}$/.test(rawRev)) {
+          const resolved = resolveGoogleReviewLink(rawRev, props);
+          profile.reviewUrl = resolved.reviewUrl;
+          if (!profile.mapsUrl && /^https?:\/\//i.test(rawRev) && !/writereview/i.test(rawRev)) {
+            profile.mapsUrl = rawRev;
+          }
+        }
+      }
+
+      const lock = LockService.getScriptLock();
+      lock.waitLock(15000);
+      try {
+        const profilePath = 'perfiles/' + qrId + '.json';
+        const existingProfile = readJsonFileFromGitHub(props, profilePath);
+        const profileJson = JSON.stringify(profile, null, 2) + '\n';
+        writeRawFileToGitHub(props, profilePath, profileJson, existingProfile.sha, 'Guardar Mini-Web QR #' + qrId + ' - ' + profile.name);
+
+        const gh = readLinksFromGitHub(props);
+        const links = gh.links || {};
+        const profileUrl = 'https://llega.online/perfil.html?id=' + qrId;
+        links[qrId] = {
+          type: 'profile',
+          url: profileUrl,
+          name: profile.name,
+          updatedAt: Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd HH:mm')
+        };
+
+        writeLinksToGitHub(props, links, gh.sha, 'Activar Mini-Web QR #' + qrId + ' - ' + profile.name);
+
+        if (nfcPassword) {
+          props.setProperty('NFC_PASS_' + qrId, nfcPassword);
+        }
+        const savedNfcPassword = props.getProperty('NFC_PASS_' + qrId) || '';
+
+        return jsonResponse({
+          ok: true,
+          id: qrId,
+          type: 'profile',
+          url: profileUrl,
+          qrUrl: 'https://llega.online/?id=' + qrId,
+          name: profile.name,
           nfcPassword: savedNfcPassword,
           links: attachPrivateNfcPasswords(links, props)
         });
@@ -445,6 +521,69 @@ function getGitHubConfig(props) {
     throw new Error('Falta configurar GITHUB_TOKEN en las Propiedades del Script.');
   }
   return { token, owner, repo, branch };
+}
+
+function readJsonFileFromGitHub(props, filePath) {
+  const cfg = getGitHubConfig(props);
+  const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + filePath + '?ref=' + encodeURIComponent(cfg.branch);
+
+  const res = UrlFetchApp.fetch(apiUrl, {
+    method: 'get',
+    muteHttpExceptions: true,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'llega-online-admin'
+    }
+  });
+
+  const code = res.getResponseCode();
+  if (code === 404) {
+    return { data: null, sha: null };
+  }
+  if (code !== 200) {
+    throw new Error('Error leyendo GitHub (' + code + '): ' + res.getContentText());
+  }
+
+  const fileData = JSON.parse(res.getContentText('UTF-8'));
+  const decoded = Utilities.newBlob(Utilities.base64Decode(fileData.content.replace(/\s/g, ''))).getDataAsString('UTF-8');
+  return {
+    data: JSON.parse(decoded || '{}'),
+    sha: fileData.sha
+  };
+}
+
+function writeRawFileToGitHub(props, filePath, contentStr, sha, message) {
+  const cfg = getGitHubConfig(props);
+  const apiUrl = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + filePath;
+
+  const base64Content = Utilities.base64Encode(Utilities.newBlob(contentStr, 'application/json', filePath).getBytes());
+
+  const payload = {
+    message: message,
+    content: base64Content,
+    branch: cfg.branch
+  };
+  if (sha) payload.sha = sha;
+
+  const res = UrlFetchApp.fetch(apiUrl, {
+    method: 'put',
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'llega-online-admin'
+    },
+    payload: JSON.stringify(payload)
+  });
+
+  const code = res.getResponseCode();
+  if (code !== 200 && code !== 201) {
+    throw new Error('Error guardando en GitHub (' + code + '): ' + res.getContentText());
+  }
 }
 
 function readLinksFromGitHub(props) {

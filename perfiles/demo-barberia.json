@@ -1,0 +1,28 @@
+{
+  "name": "Barbería Crown",
+  "category": "Barbería & Grooming",
+  "description": "Cortes clásicos, fade de precisión y perfilado de barba con toalla caliente.",
+  "theme": "modern",
+  "brandColor": "#3b82f6",
+  "logoUrl": "",
+  "mapsUrl": "https://maps.google.com/?q=Monterrey+Nuevo+Leon",
+  "whatsapp": "528112345678",
+  "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJaRYS4HGVYoYR1jek0EWtkXE",
+  "bankAccounts": [
+    {
+      "bank": "Banorte",
+      "type": "CLABE",
+      "holder": "Barbería Crown Studio",
+      "number": "0725 8000 9123 4567 89"
+    }
+  ],
+  "receiptWhatsapp": "528112345678",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "tiktok": "https://tiktok.com/"
+  },
+  "wifi": {
+    "ssid": "Crown_VIP",
+    "password": "crownbarber"
+  }
+}

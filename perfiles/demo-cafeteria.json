@@ -1,0 +1,69 @@
+{
+  "name": "Café Luna",
+  "category": "Cafetería de Especialidad",
+  "description": "Café de altura, panadería artesanal horneada cada mañana y desayunos todo el día.",
+  "theme": "light",
+  "brandColor": "#32A287",
+  "logoUrl": "",
+  "mapsUrl": "https://maps.google.com/?q=Monterrey+Nuevo+Leon",
+  "whatsapp": "528112345678",
+  "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJaRYS4HGVYoYR1jek0EWtkXE",
+  "staticMenuLabel": "Ver Menú",
+  "staticMenuUrl": "https://clienteo.online/",
+  "orderMenuLabel": "Pedir en Línea",
+  "orderMenuUrl": "menus/cafe-luna/",
+  "bankAccounts": [
+    {
+      "bank": "Santander",
+      "type": "CLABE",
+      "holder": "Ana Sofía Morales",
+      "number": "0145 8060 5123 9876 54"
+    }
+  ],
+  "receiptWhatsapp": "528112345678",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/"
+  },
+  "wifi": {
+    "ssid": "CafeLuna_Free",
+    "password": "lunacafe2026"
+  },
+  "orderMenu": {
+    "enabled": true,
+    "label": "Pedir en Línea",
+    "currency": "$",
+    "whatsapp": "528112345678",
+    "deliveryModes": ["dinein", "pickup"],
+    "items": [
+      {
+        "id": "latte-vainilla",
+        "category": "Bebidas Calientes y Frías",
+        "name": "Latte Vainilla (Caliente o Frío)",
+        "description": "Espresso doble con leche a elegir y jarabe artesanal de vainilla.",
+        "price": 75
+      },
+      {
+        "id": "matcha-latte",
+        "category": "Bebidas Calientes y Frías",
+        "name": "Matcha Latte Ceremonial",
+        "description": "Disponible con leche entera, deslactosada o almendra.",
+        "price": 85
+      },
+      {
+        "id": "croissant-almendra",
+        "category": "Panadería",
+        "name": "Croissant de Almendra",
+        "description": "Hojaldre francés relleno de crema de almendra tostada.",
+        "price": 68
+      },
+      {
+        "id": "panini-pavo",
+        "category": "Desayunos",
+        "name": "Panini de Pavo y Queso Gouda",
+        "description": "En pan ciabatta crujiente con aderezo de chipotle.",
+        "price": 120
+      }
+    ]
+  }
+}

@@ -117,20 +117,176 @@
     input[type="text"],
     input[type="number"],
     input[type="password"],
-    input[type="url"] {
+    input[type="url"],
+    input[type="tel"],
+    select,
+    textarea {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
       color: var(--text);
       padding: 12px 14px;
-      font-size: 16px;
+      font-size: 15px;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.15s;
     }
 
-    input:focus {
+    textarea { resize: vertical; min-height: 68px; }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    details.sub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    details.sub-card summary {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.sub-card summary::-webkit-details-marker { display: none; }
+    details.sub-card summary::after { content: "▾"; color: var(--muted); font-size: 14px; }
+    details.sub-card[open] summary { margin-bottom: 12px; }
+    details.sub-card[open] summary::after { content: "▴"; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rep-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rep-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-del-small {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add-small {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px dashed var(--border);
+      color: #93c5fd;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .color-row input[type="color"] {
+      width: 48px;
+      height: 44px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .check-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .type-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .field {
@@ -420,31 +576,184 @@
       <section class="card">
         <h2>Activar nueva placa</h2>
 
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="tabDirect">🔗 Link / Reseña</button>
+          <button type="button" class="mode-tab" id="tabProfile">✨ Mini-Web</button>
+        </div>
+
         <div class="field">
           <label for="qrId">Número de QR</label>
           <input type="number" id="qrId" inputmode="numeric" min="1" placeholder="Ej. 15">
           <div class="quick-pills" id="quickPills"></div>
         </div>
 
-        <div class="field">
-          <label for="mapsUrl">Link de Google Maps (o URL directa)</label>
-          <div class="input-row">
-            <input type="url" id="mapsUrl" placeholder="https://maps.app.goo.gl/...">
-            <button class="btn-secondary" id="btnPaste" type="button">Pegar</button>
+        <!-- MODO 1: LINK DIRECTO / RESEÑA (IGUAL QUE ANTES) -->
+        <div id="directFormWrap">
+          <div class="field">
+            <label for="mapsUrl">Link de Google Maps (o URL directa)</label>
+            <div class="input-row">
+              <input type="url" id="mapsUrl" placeholder="https://maps.app.goo.gl/...">
+              <button class="btn-secondary" id="btnPaste" type="button">Pegar</button>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <div>
+              <span>Generar link de reseña Google</span>
+              <small>Convierte el perfil de Maps en enlace directo para dejar reseña</small>
+            </div>
+            <input type="checkbox" id="convertToReview" checked>
+          </label>
+
+          <div class="field">
+            <label for="clientName">Nombre del negocio (opcional)</label>
+            <input type="text" id="clientName" placeholder="Se detecta solo si lo dejas vacío">
           </div>
         </div>
 
-        <label class="toggle-row">
-          <div>
-            <span>Generar link de reseña Google</span>
-            <small>Convierte el perfil de Maps en enlace directo para dejar reseña</small>
-          </div>
-          <input type="checkbox" id="convertToReview" checked>
-        </label>
+        <!-- MODO 2: MINI-WEB PERSONALIZADA -->
+        <div id="profileFormWrap" class="hidden">
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">
+            Todo lo que dejes vacío <strong>no aparecerá</strong> en la página del cliente.
+          </p>
 
-        <div class="field">
-          <label for="clientName">Nombre del negocio (opcional)</label>
-          <input type="text" id="clientName" placeholder="Se detecta solo si lo dejas vacío">
+          <!-- 1. Identidad -->
+          <details class="sub-card" open>
+            <summary>1. Identidad y Diseño</summary>
+            <div class="field">
+              <label for="pName">Nombre del negocio *</label>
+              <input type="text" id="pName" placeholder="Ej. Tacos & Grill El Patrón">
+            </div>
+            <div class="field">
+              <label for="pCategory">Giro / Categoría (opcional)</label>
+              <input type="text" id="pCategory" placeholder="Ej. Taquería & Parrilla">
+            </div>
+            <div class="field">
+              <label for="pDesc">Descripción breve (opcional)</label>
+              <textarea id="pDesc" placeholder="Horarios, especialidad o mensaje de bienvenida..."></textarea>
+            </div>
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label for="pTheme">Estilo visual</label>
+                <select id="pTheme">
+                  <option value="dark">Oscuro Elegante</option>
+                  <option value="light">Claro Minimalista</option>
+                  <option value="modern">Moderno Degradado</option>
+                </select>
+              </div>
+              <div>
+                <label for="pColor">Color de marca</label>
+                <div class="color-row">
+                  <input type="color" id="pColor" value="#32A287">
+                  <input type="text" id="pColorHex" value="#32A287" maxlength="7">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pLogoUrl">Logo (URL o subir imagen desde celular)</label>
+              <input type="url" id="pLogoUrl" placeholder="https://... (opcional)">
+              <input type="file" id="pLogoFile" accept="image/*" style="margin-top:8px;font-size:13px;color:var(--muted);">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="pMapsUrl">Link de ubicación (Google Maps)</label>
+              <input type="url" id="pMapsUrl" placeholder="https://maps.app.goo.gl/...">
+            </div>
+          </details>
+
+          <!-- 2. Transferencias -->
+          <details class="sub-card">
+            <summary>2. Transferencias Bancarias</summary>
+            <div id="bankRowsWrap"></div>
+            <button type="button" class="btn-add-small" id="btnAddBank">+ Agregar cuenta bancaria</button>
+            <div class="field" style="margin-top:12px;margin-bottom:0;">
+              <label for="pWhatsapp">WhatsApp del negocio (comprobantes, contacto y pedidos)</label>
+              <input type="tel" id="pWhatsapp" placeholder="Ej. 528112345678 (con lada país)">
+            </div>
+          </details>
+
+          <!-- 3. Reseñas de Google -->
+          <details class="sub-card">
+            <summary>3. Reseñas de Google</summary>
+            <div class="field">
+              <label for="pReviewUrl">Link de Google Maps o link directo de reseña</label>
+              <input type="url" id="pReviewUrl" placeholder="https://maps.app.goo.gl/... o writereview">
+            </div>
+            <label class="toggle-row" style="margin-bottom:0;">
+              <div>
+                <span>Convertir link de Maps a reseña</span>
+                <small>Extrae el Place ID automáticamente al guardar</small>
+              </div>
+              <input type="checkbox" id="pConvertReview" checked>
+            </label>
+          </details>
+
+          <!-- 4. Menú Estático y Pedir en Línea (SEPARADOS) -->
+          <details class="sub-card">
+            <summary>4. Menú Estático y Pedir en Línea</summary>
+            <div class="field">
+              <label for="pStaticMenuUrl">Opción A — Ver Menú (Menú estático: PDF, imagen o enlace)</label>
+              <input type="url" id="pStaticMenuUrl" placeholder="https://... (dejar vacío para ocultar botón)">
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+            <div class="field">
+              <label for="pOrderMenuUrl">Opción B — Pedir en Línea a medida (URL o ruta ej. menus/cafe-luna/)</label>
+              <input type="text" id="pOrderMenuUrl" placeholder="menus/nombre-negocio/ o https://... (opcional)">
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>O usar menú interactivo rápido integrado</span>
+                <small>Solo si no usas una página a medida arriba</small>
+              </div>
+              <input type="checkbox" id="pOrderEnabled">
+            </label>
+            <div id="orderMenuEditorWrap" class="hidden">
+              <div class="field">
+                <label>Modalidades que acepta el negocio</label>
+                <div class="check-pills">
+                  <label class="check-pill"><input type="checkbox" id="modeDinein" checked> 🍽️ En mesa</label>
+                  <label class="check-pill"><input type="checkbox" id="modePickup" checked> 🛍️ Recoger</label>
+                  <label class="check-pill"><input type="checkbox" id="modeDelivery" checked> 🛵 Domicilio</label>
+                </div>
+              </div>
+              <div id="menuItemsWrap"></div>
+              <button type="button" class="btn-add-small" id="btnAddMenuItem">+ Agregar producto al menú</button>
+            </div>
+          </details>
+
+          <!-- 5. Redes Sociales y Wi-Fi -->
+          <details class="sub-card">
+            <summary>5. Redes Sociales y Wi-Fi</summary>
+            <div class="field">
+              <label for="pInstagram">Instagram (URL completa)</label>
+              <input type="url" id="pInstagram" placeholder="https://instagram.com/negocio">
+            </div>
+            <div class="field">
+              <label for="pFacebook">Facebook (URL completa)</label>
+              <input type="url" id="pFacebook" placeholder="https://facebook.com/negocio">
+            </div>
+            <div class="field">
+              <label for="pTiktok">TikTok (URL completa)</label>
+              <input type="url" id="pTiktok" placeholder="https://tiktok.com/@negocio">
+            </div>
+            <div class="field">
+              <label for="pWebsite">Sitio Web (opcional)</label>
+              <input type="url" id="pWebsite" placeholder="https://...">
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="pWifiSsid">Wi-Fi (Nombre de red)</label>
+                <input type="text" id="pWifiSsid" placeholder="Ej. Cafe_Clientes">
+              </div>
+              <div>
+                <label for="pWifiPass">Wi-Fi (Contraseña)</label>
+                <input type="text" id="pWifiPass" placeholder="Ej. clave123">
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="btn-outline" id="btnPreviewProfile" style="width:100%;margin-bottom:12px;">
+            👁 Abrir Vista Previa antes de guardar
+          </button>
         </div>
 
         <div class="field">
@@ -461,6 +770,13 @@
         <button class="btn-primary" id="btnActivate" type="button">
           ⚡ Generar y Activar QR
         </button>
+
+        <div class="demo-bar" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Demos Mini-Web:</span>
+          <a class="pill" href="perfil.html?demo=restaurante" target="_blank" rel="noopener" style="text-decoration:none;">🌮 Restaurante</a>
+          <a class="pill" href="perfil.html?demo=cafeteria" target="_blank" rel="noopener" style="text-decoration:none;">☕ Cafetería</a>
+          <a class="pill" href="perfil.html?demo=barberia" target="_blank" rel="noopener" style="text-decoration:none;">💈 Barbería</a>
+        </div>
       </section>
 
       <!-- Resultado listo para copiar al NFC -->
@@ -507,6 +823,7 @@
 
     let currentLinks = {};
     let lastResult = null;
+    let currentMode = 'direct'; // 'direct' | 'profile'
 
     const $ = (id) => document.getElementById(id);
 
@@ -616,6 +933,7 @@
           const obj = typeof val === 'string' ? { url: val, name: '' } : val;
           return {
             id,
+            type: obj.type || 'link',
             url: obj.url || '',
             name: obj.name || `QR #${id}`,
             nfcPassword: obj.nfcPassword || '',
@@ -643,30 +961,50 @@
         el.innerHTML = `
           <div class="list-item-top">
             <span class="qr-badge">#${item.id}</span>
+            ${item.type === 'profile' ? '<span class="type-badge">✨ Mini-Web</span>' : ''}
             <span class="client-name"></span>
           </div>
           <div class="list-url"></div>
           <div class="list-actions">
             <button class="mini-btn" data-act="copy-qr" type="button">📋 llega.online</button>
-            <button class="mini-btn" data-act="copy-url" type="button">📋 Reseña</button>
+            <button class="mini-btn" data-act="copy-url" type="button">${item.type === 'profile' ? '👁 Abrir' : '📋 Reseña'}</button>
             ${item.nfcPassword ? '<button class="mini-btn" data-act="copy-pass" type="button">🔑 Clave NFC</button>' : ''}
             <button class="mini-btn" data-act="edit" type="button">✏️ Editar</button>
           </div>
         `;
         el.querySelector('.client-name').textContent = item.name;
         el.querySelector('.list-url').textContent = item.url;
-        el.querySelector('[data-act="copy-url"]').onclick = () => copyText(item.url, '¡Link copiado!');
+        el.querySelector('[data-act="copy-url"]').onclick = () => {
+          if (item.type === 'profile') {
+            window.open(`perfil.html?id=${encodeURIComponent(item.id)}`, '_blank', 'noopener');
+          } else {
+            copyText(item.url, '¡Link copiado!');
+          }
+        };
         el.querySelector('[data-act="copy-qr"]').onclick = () => copyText(`https://llega.online/?id=${item.id}`, '¡Link llega.online copiado!');
         const passBtn = el.querySelector('[data-act="copy-pass"]');
         if (passBtn) {
           passBtn.onclick = () => copyText(item.nfcPassword, '¡Contraseña NFC copiada!');
         }
-        el.querySelector('[data-act="edit"]').onclick = () => {
+        el.querySelector('[data-act="edit"]').onclick = async () => {
           $('qrId').value = item.id;
-          $('mapsUrl').value = item.url;
-          $('clientName').value = item.name === `QR #${item.id}` ? '' : item.name;
           $('nfcPassword').value = item.nfcPassword || '';
-          $('convertToReview').checked = /maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|maps\.google\.com/i.test(item.url);
+          if (item.type === 'profile') {
+            setMode('profile');
+            showToast('Cargando Mini-Web...');
+            try {
+              const res = await apiCall({ action: 'get_profile', id: item.id });
+              if (res.profile) populateProfileForm(res.profile);
+              showToast('Mini-Web cargada');
+            } catch (e) {
+              showToast('Error: ' + e.message);
+            }
+          } else {
+            setMode('direct');
+            $('mapsUrl').value = item.url;
+            $('clientName').value = item.name === `QR #${item.id}` ? '' : item.name;
+            $('convertToReview').checked = /maps\.app\.goo\.gl|goo\.gl\/maps|google\.com\/maps|maps\.google\.com/i.test(item.url);
+          }
           checkOverwrite();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         };
@@ -774,12 +1112,235 @@
     $('qrId').addEventListener('input', checkOverwrite);
     $('searchInput').addEventListener('input', renderLinksList);
 
+    function setMode(mode) {
+      currentMode = mode === 'profile' ? 'profile' : 'direct';
+      $('tabDirect').classList.toggle('active', currentMode === 'direct');
+      $('tabProfile').classList.toggle('active', currentMode === 'profile');
+      $('directFormWrap').classList.toggle('hidden', currentMode !== 'direct');
+      $('profileFormWrap').classList.toggle('hidden', currentMode !== 'profile');
+      $('btnActivate').textContent = currentMode === 'profile'
+        ? '✨ Guardar y Activar Mini-Web'
+        : '⚡ Generar y Activar QR';
+    }
+
+    $('tabDirect').onclick = () => setMode('direct');
+    $('tabProfile').onclick = () => setMode('profile');
+
+    $('pColor').addEventListener('input', () => { $('pColorHex').value = $('pColor').value; });
+    $('pColorHex').addEventListener('input', () => {
+      if (/^#[0-9a-f]{6}$/i.test($('pColorHex').value.trim())) {
+        $('pColor').value = $('pColorHex').value.trim();
+      }
+    });
+
+    // Comprimir logo subido desde celular a WebP/JPEG ligero (máx 256px)
+    $('pLogoFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 256;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          $('pLogoUrl').value = canvas.toDataURL('image/webp', 0.82);
+          showToast('Logo cargado y optimizado ✓');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('pOrderEnabled').addEventListener('change', () => {
+      $('orderMenuEditorWrap').classList.toggle('hidden', !$('pOrderEnabled').checked);
+    });
+
+    function addBankRow(data = {}) {
+      const wrap = $('bankRowsWrap');
+      const div = document.createElement('div');
+      div.className = 'rep-item bank-row';
+      div.innerHTML = `
+        <div class="rep-head">
+          <span>Cuenta bancaria</span>
+          <button type="button" class="btn-del-small">Quitar</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" class="bk-bank" placeholder="Banco (ej. BBVA)">
+          <select class="bk-type">
+            <option value="CLABE">CLABE</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Cuenta">Cuenta</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="text" class="bk-holder" placeholder="Nombre del titular">
+        </div>
+        <div>
+          <input type="text" class="bk-number" placeholder="Número de CLABE / Tarjeta / Cuenta">
+        </div>
+      `;
+      div.querySelector('.bk-bank').value = data.bank || '';
+      div.querySelector('.bk-type').value = data.type || 'CLABE';
+      div.querySelector('.bk-holder').value = data.holder || '';
+      div.querySelector('.bk-number').value = data.number || '';
+      div.querySelector('.btn-del-small').onclick = () => div.remove();
+      wrap.appendChild(div);
+    }
+
+    function addMenuItemRow(data = {}) {
+      const wrap = $('menuItemsWrap');
+      const div = document.createElement('div');
+      div.className = 'rep-item menu-row';
+      div.innerHTML = `
+        <div class="rep-head">
+          <span>Producto</span>
+          <button type="button" class="btn-del-small">Quitar</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" class="mi-cat" placeholder="Categoría (ej. Tacos)">
+          <input type="number" class="mi-price" placeholder="Precio ($)" min="0" step="0.5">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="text" class="mi-name" placeholder="Nombre del producto *">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="text" class="mi-desc" placeholder="Descripción breve (opcional)">
+        </div>
+        <div>
+          <input type="url" class="mi-img" placeholder="URL de foto del producto (opcional)">
+        </div>
+      `;
+      div.querySelector('.mi-cat').value = data.category || '';
+      div.querySelector('.mi-price').value = data.price !== undefined ? data.price : '';
+      div.querySelector('.mi-name').value = data.name || '';
+      div.querySelector('.mi-desc').value = data.description || '';
+      div.querySelector('.mi-img').value = data.image || '';
+      div.querySelector('.btn-del-small').onclick = () => div.remove();
+      wrap.appendChild(div);
+    }
+
+    $('btnAddBank').onclick = () => addBankRow();
+    $('btnAddMenuItem').onclick = () => addMenuItemRow();
+
+    function collectProfileForm() {
+      const bankAccounts = Array.from(document.querySelectorAll('#bankRowsWrap .bank-row'))
+        .map(row => ({
+          bank: row.querySelector('.bk-bank').value.trim(),
+          type: row.querySelector('.bk-type').value,
+          holder: row.querySelector('.bk-holder').value.trim(),
+          number: row.querySelector('.bk-number').value.trim()
+        }))
+        .filter(a => a.number);
+
+      const menuItems = Array.from(document.querySelectorAll('#menuItemsWrap .menu-row'))
+        .map((row, idx) => ({
+          id: 'p_' + (idx + 1),
+          category: row.querySelector('.mi-cat').value.trim() || 'Menú',
+          name: row.querySelector('.mi-name').value.trim(),
+          description: row.querySelector('.mi-desc').value.trim(),
+          price: Number(row.querySelector('.mi-price').value) || 0,
+          image: row.querySelector('.mi-img').value.trim()
+        }))
+        .filter(it => it.name);
+
+      const deliveryModes = [];
+      if ($('modeDinein').checked) deliveryModes.push('dinein');
+      if ($('modePickup').checked) deliveryModes.push('pickup');
+      if ($('modeDelivery').checked) deliveryModes.push('delivery');
+
+      const profileObj = {
+        name: $('pName').value.trim(),
+        category: $('pCategory').value.trim(),
+        description: $('pDesc').value.trim(),
+        theme: $('pTheme').value,
+        brandColor: /^#[0-9a-f]{6}$/i.test($('pColorHex').value.trim()) ? $('pColorHex').value.trim() : '#32A287',
+        logoUrl: $('pLogoUrl').value.trim(),
+        mapsUrl: $('pMapsUrl').value.trim(),
+        whatsapp: $('pWhatsapp').value.trim(),
+        reviewUrl: $('pReviewUrl').value.trim(),
+        staticMenuUrl: $('pStaticMenuUrl').value.trim(),
+        orderMenuUrl: $('pOrderMenuUrl').value.trim(),
+        bankAccounts,
+        receiptWhatsapp: $('pWhatsapp').value.trim(),
+        socials: {
+          instagram: $('pInstagram').value.trim(),
+          facebook: $('pFacebook').value.trim(),
+          tiktok: $('pTiktok').value.trim(),
+          website: $('pWebsite').value.trim()
+        },
+        wifi: {
+          ssid: $('pWifiSsid').value.trim(),
+          password: $('pWifiPass').value.trim()
+        },
+        orderMenu: {
+          enabled: $('pOrderEnabled').checked && menuItems.length > 0,
+          currency: '$',
+          whatsapp: $('pWhatsapp').value.trim(),
+          deliveryModes: deliveryModes.length ? deliveryModes : ['pickup'],
+          items: menuItems
+        }
+      };
+
+      return profileObj;
+    }
+
+    function populateProfileForm(p) {
+      $('pName').value = p.name || '';
+      $('pCategory').value = p.category || '';
+      $('pDesc').value = p.description || '';
+      $('pTheme').value = p.theme || 'dark';
+      const col = /^#[0-9a-f]{6}$/i.test(p.brandColor || '') ? p.brandColor : '#32A287';
+      $('pColor').value = col;
+      $('pColorHex').value = col;
+      $('pLogoUrl').value = p.logoUrl || '';
+      $('pMapsUrl').value = p.mapsUrl || '';
+      $('pWhatsapp').value = p.whatsapp || p.receiptWhatsapp || '';
+      $('pReviewUrl').value = p.reviewUrl || '';
+      $('pStaticMenuUrl').value = p.staticMenuUrl || '';
+      $('pOrderMenuUrl').value = p.orderMenuUrl || '';
+
+      $('bankRowsWrap').innerHTML = '';
+      (p.bankAccounts || []).forEach(acc => addBankRow(acc));
+
+      const s = p.socials || {};
+      $('pInstagram').value = s.instagram || '';
+      $('pFacebook').value = s.facebook || '';
+      $('pTiktok').value = s.tiktok || '';
+      $('pWebsite').value = s.website || '';
+
+      const w = p.wifi || {};
+      $('pWifiSsid').value = w.ssid || '';
+      $('pWifiPass').value = w.password || '';
+
+      const om = p.orderMenu || {};
+      $('pOrderEnabled').checked = Boolean(om.enabled);
+      $('orderMenuEditorWrap').classList.toggle('hidden', !om.enabled);
+      const modes = Array.isArray(om.deliveryModes) ? om.deliveryModes : ['dinein', 'pickup', 'delivery'];
+      $('modeDinein').checked = modes.includes('dinein');
+      $('modePickup').checked = modes.includes('pickup');
+      $('modeDelivery').checked = modes.includes('delivery');
+      $('menuItemsWrap').innerHTML = '';
+      (om.items || []).forEach(it => addMenuItemRow(it));
+    }
+
+    $('btnPreviewProfile').onclick = () => {
+      const p = collectProfileForm();
+      if (!p.name) p.name = 'Vista Previa de Negocio';
+      localStorage.setItem('llega_profile_preview', JSON.stringify(p));
+      window.open('perfil.html?preview=1', '_blank', 'noopener');
+    };
+
     $('btnActivate').onclick = async () => {
       const id = $('qrId').value.trim();
-      const rawUrl = $('mapsUrl').value.trim();
-      const name = $('clientName').value.trim();
       const nfcPassword = $('nfcPassword').value.trim();
-      const convertToReview = $('convertToReview').checked;
       const err = $('formError');
       err.classList.remove('show');
 
@@ -788,14 +1349,64 @@
         err.classList.add('show');
         return;
       }
-      if (!rawUrl) {
-        err.textContent = 'Pega el link de Google Maps o la URL del cliente.';
-        err.classList.add('show');
-        return;
-      }
 
       const btn = $('btnActivate');
       btn.disabled = true;
+
+      if (currentMode === 'profile') {
+        const profileObj = collectProfileForm();
+        if (!profileObj.name) {
+          err.textContent = 'Escribe el nombre del negocio para la Mini-Web.';
+          err.classList.add('show');
+          btn.disabled = false;
+          return;
+        }
+        btn.textContent = '⏳ Guardando Mini-Web...';
+        try {
+          const data = await apiCall({
+            action: 'save_profile',
+            id,
+            profile: profileObj,
+            nfcPassword,
+            convertReviewMaps: $('pConvertReview').checked
+          });
+
+          currentLinks = data.links || currentLinks;
+          lastResult = data;
+
+          $('resultTitle').textContent = `✅ Mini-Web #${data.id} activada — ${data.name}`;
+          $('resultLlegaUrl').textContent = data.qrUrl;
+          $('resultReviewUrl').textContent = data.url;
+          $('btnTestReview').href = `perfil.html?id=${encodeURIComponent(data.id)}`;
+          $('resultNfcPassWrap').classList.toggle('hidden', !data.nfcPassword);
+          $('resultCard').classList.add('show');
+
+          renderQuickPills();
+          renderLinksList();
+          checkOverwrite();
+          $('nfcPassword').value = '';
+          showToast('¡Mini-Web activada!');
+        } catch (e) {
+          err.textContent = e.message;
+          err.classList.add('show');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ Guardar y Activar Mini-Web';
+        }
+        return;
+      }
+
+      const rawUrl = $('mapsUrl').value.trim();
+      const name = $('clientName').value.trim();
+      const convertToReview = $('convertToReview').checked;
+
+      if (!rawUrl) {
+        err.textContent = 'Pega el link de Google Maps o la URL del cliente.';
+        err.classList.add('show');
+        btn.disabled = false;
+        return;
+      }
+
       btn.textContent = '⏳ Generando y actualizando...';
 
       try {
